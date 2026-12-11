@@ -340,7 +340,8 @@ window.placeOrder = async function(){
   const address=document.getElementById("address").value;
   const payment=document.getElementById("payment").value;
   if(!name||!phone||!address){ alert("⚠️ Please fill all details"); return; }
-  if(!isOTPVerified){ alert("Pehle OTP Verify karo!"); return; }
+  let _logged = localStorage.getItem("upharCustomer");
+if(!isOTPVerified && !_logged){ alert("Pehle OTP Verify karo!"); return; }
   if(!payment){ alert("⚠️ Payment Method Select Karo!"); return; }
   if(payment!=="COD" && !isUPIPaid){ alert("⚠️ Pehle '"+payment+"' se Pay karo!"); document.getElementById("paymentQR").style.display="block"; return; }
   try{
