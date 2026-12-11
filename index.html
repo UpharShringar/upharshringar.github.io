@@ -668,6 +668,16 @@ oldShowOrder();
 setTimeout(updateCartForLogin,100);
 };
 }
+setInterval(function(){
+try{
+let c=JSON.parse(localStorage.getItem("upharCustomer")||"null");
+if(c){
+document.querySelectorAll("button").forEach(function(b){
+if(b.textContent.includes("OTP Bhejo")) b.style.display="none";
+});
+}
+}catch(e){}
+},500);  
 loadProducts(); loadDashboard(); handleSharedProduct();
 </script>
 
