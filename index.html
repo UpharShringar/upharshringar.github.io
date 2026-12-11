@@ -679,6 +679,16 @@ if(b.textContent.includes("OTP Bhejo")) b.style.display="none";
 }
 }catch(e){}
 },500);  
+ window.toggleOutOfStock = async function(pid, out){
+  // Bahar wala koi nahi kar payega
+  let isAdmin = localStorage.getItem("adminLoggedIn") || sessionStorage.getItem("adminLoggedIn");
+  if(!isAdmin){ alert("Sirf Admin kar sakta hai!"); return; }
+
+  await updateDoc(doc(db,"products",pid),{ outOfStock: out });
+  if(out){ alert("❌ Out of Stock kar diya!"); }
+  else{ alert("✅ Stock me le aaye!"); }
+  loadProducts();
+}; 
 loadProducts(); loadDashboard(); handleSharedProduct();
 </script>
 
