@@ -301,7 +301,7 @@ window.sendOTP = async function(){
   let phone=document.getElementById("mobile").value.trim().replace(/\D/g,'').slice(-10);
   if(phone.length!=10){ alert("Sahi 10 digit number daalo"); return; }
   if(!window.recaptchaVerifier){
-    window.recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});
+    window.recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'}
   }
   document.getElementById("sendOtpBtn").innerText="Bhej rahe hain...";
   try{
