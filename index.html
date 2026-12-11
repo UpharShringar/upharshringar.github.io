@@ -424,7 +424,7 @@ window.loadProducts = async function(){
     let discount = first.price>0 ? Math.round((first.price-first.offer)/first.price*100) : 0;
     let offTag = first.offer < first.price ? '<div style="position:absolute;top:6px;left:6px;background:#e91e63;color:white;padding:2px 6px;border-radius:3px;font-size:10px;z-index:2;">' + discount + '% OFF</div>' : '';
     products.innerHTML+=`<div class="card" data-product-id="${doc.id}" onclick="openProductDetail('${doc.id}')">
-    ${p.outOfStock ? '<div style="background:red;color:#fff;font-size:11px!important;line-height:16px;padding:3px 0;text-align:center;margin-top:26px;white-space:nowrap">Out of Stock</div>' : ''}
+    ${p.outOfStock ? '<div style="position:absolute;top:8px;right:8px;background:red;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;z-index:5;white-space:nowrap">Out of Stock</div>' : ''}
 ${offTag}
 <img src="${p.image}" loading="lazy">
 <h3>${p.name}</h3>
