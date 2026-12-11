@@ -398,7 +398,6 @@ window.uploadProduct = async function(){
 };
 
 window.toggleOutOfStock = async function(pid, out){
-  if(!window.isAdmin){ alert("Sirf Admin kar sakta hai!"); return; }
   await updateDoc(doc(db,"products",pid),{ outOfStock: out });
   alert(out ? "❌ Out of Stock kar diya!" : "✅ Stock me le aaye!");
   loadProducts();
