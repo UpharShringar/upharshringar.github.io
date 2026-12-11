@@ -295,17 +295,55 @@ import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc } 
  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; 
 const firebaseConfig = { apiKey: "AIzaSyCyFbpDhJLqQU3cLsEGnPL-rxBZrI4r7Dw", authDomain: "upharshringar-and-gifts.firebaseapp.com", projectId: "upharshringar-and-gifts", storageBucket: "upharshringar-and-gifts.firebasestorage.app", messagingSenderId: "88460516528", appId: "1:88460516528:web:85e6b26ef08da70f9bef75", measurementId: "G-L9LGTEW9ZX" };
 const app=initializeApp(firebaseConfig); const db=getFirestore(app); const auth=getAuth(app);
+let confirmationResult=null; let isOTPVerified=false; let currentCustomerId="";
 
+window.sendOTP = async function(){
+  let phone=document.getElementById("mobile").value.trim().replace(/\D/g,'').slice(-10);
+  if(phone.length!=10){ alert("Sahi 10 digit number daalo"); return; }
+  if(!window.recaptchaVerifier){
+    window.recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});
+  }
+  document.getElementById("sendOtpBtn").innerText="Bhej rahe hain...";
+  try{
+    confirmationResult=await signInWithPhoneNumber(auth,"+91"+phone,window.recaptchaVerifier);
+    document.getElementById("otpDiv").style.display="block";
+    alert("OTP bhej diya gaya hai");
+  }catch(e){ alert("Error: "+e.message); document.getElementById("sendOtpBtn").innerText="📲 OTP Bhejo"; }
+}
+
+window.verifyOTP = async function(){
+  let otp=document.getElementById("custOTP").value.trim();
+  if(otp.length!=6){ alert("6 digit OTP daalo"); return; }
+  try{
+    let res=await confirmationResult.confirm(otp);
+    let phone=res.user.phoneNumber.replace("+91","");
+    isOTPVerified=true;
+    // Customer ID banao ya purana kholo
+    let q=await getDocs(collection(db,"customers"));
+    let found=null;
+    q.forEach(d=>{ if(d.data().phone==phone) found={id:d.id,...d.data()}; });
+    if(found){ currentCustomerId=found.customerId; }
+    else{
+      let count=q.size+1001;
+      currentCustomerId="UPHAR-"+count;
+      await addDoc(collection(db,"customers"),{customerId:currentCustomerId,phone:phone,name:document.getElementById("fullname").value||"New Customer",createdAt:new Date().toISOString()});
+    }
+    document.getElementById("custInfo").innerText="✅ Verified - Customer ID: "+currentCustomerId;
+    document.getElementById("otpDiv").style.display="none";
+    alert("Login ho gaya! ID: "+currentCustomerId);
+  }catch(e){ alert("Galat OTP"); }
+}
 window.placeOrder = async function(){
   const name=document.getElementById("fullname").value;
   const phone=document.getElementById("mobile").value;
   const address=document.getElementById("address").value;
   const payment=document.getElementById("payment").value;
   if(!name||!phone||!address){ alert("⚠️ Please fill all details"); return; }
+  if(!isOTPVerified){ alert("Pehle OTP Verify karo!"); return; }
   if(!payment){ alert("⚠️ Payment Method Select Karo!"); return; }
   if(payment!=="COD" && !isUPIPaid){ alert("⚠️ Pehle '"+payment+"' se Pay karo!"); document.getElementById("paymentQR").style.display="block"; return; }
   try{
-    await addDoc(collection(db,"orders"),{customerName:name,mobile:phone,address:address,payment:payment,cart:cart,total:total,createdAt:new Date().toISOString()});
+    await addDoc(collection(db,"orders"),{customerName:name,mobile:phone,customerId:currentCustomerId,address:address,payment:payment,cart:cart,total:total,createdAt:new Date().toISOString()});
     alert("✅ Order Placed Successfully!"); clearCart(); document.getElementById("fullname").value=""; document.getElementById("mobile").value=""; document.getElementById("address").value=""; document.getElementById("paymentQR").style.display="none"; isUPIPaid=false; toggleCart();
   }catch(e){ alert("❌ "+e.message); }
 };
