@@ -609,6 +609,20 @@ loadProducts(); loadDashboard(); handleSharedProduct();
     <button id="detailBuyNow" style="flex:1.2;padding:14px;background:#fb641b;color:white;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Buy Now</button>
   </div>
 </div>
-
+<div id="accountPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999999;align-items:center;justify-content:center;">
+<div style="background:white;width:92%;max-width:360px;border-radius:12px;padding:20px;">
+<h3 style="margin:0;">👤 My Account</h3>
+<p id="accountMsg" style="font-size:13px;color:gray;">Naya ho to ID ban jayegi, Purana ho to Login ho jayega</p>
+<input id="accountFullName" type="text" placeholder="Full Name" style="width:100%;padding:11px;margin:8px 0;border:1px solid #ccc;border-radius:6px;">
+<input id="accountMobile" type="tel" placeholder="Mobile Number" style="width:100%;padding:11px;margin:8px 0;border:1px solid #ccc;border-radius:6px;">
+<button onclick="sendAccountOTP()" id="accountSendBtn" style="width:100%;padding:12px;background:#2874f0;color:white;border:none;border-radius:8px;font-weight:bold;">📲 OTP Bhejo</button>
+<div id="accountOtpDiv" style="display:none;">
+<input id="accountOTP" type="tel" placeholder="6 Digit OTP Daalein" maxlength="6" style="width:100%;padding:11px;margin:8px 0;border:1px solid #ccc;border-radius:6px;">
+<button onclick="verifyAccountOTP()" style="width:100%;padding:12px;background:green;color:white;border:none;border-radius:8px;font-weight:bold;">✅ OTP Verify Karo</button>
+</div>
+<div id="account-recaptcha-container" style="margin-top:10px;"></div>
+<button onclick="closeAccountPopup()" style="width:100%;padding:10px;margin-top:10px;background:#eee;border:none;border-radius:8px;">❌ Band Karo</button>
+</div>
+</div>
 </body>
 </html>
