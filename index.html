@@ -545,6 +545,17 @@ window.openProductDetail = function(docId){
     
     document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' ('+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); toggleCart(); };
     document.getElementById('detailBuyNow').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; buyNow(p.name+' ('+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); };
+    if(p.outOfStock){
+  let _a=document.getElementById('detailAddCart');
+  let _b=document.getElementById('detailBuyNow');
+  if(_a){ _a.disabled=true; _a.style.background='#ccc'; _a.style.color='#666'; _a.innerText='❌ Out of Stock'; }
+  if(_b){ _b.disabled=true; _b.style.background='#ccc'; _b.style.color='#666'; _b.innerText='❌ Out of Stock'; }
+} else {
+  let _a=document.getElementById('detailAddCart');
+  let _b=document.getElementById('detailBuyNow');
+  if(_a){ _a.disabled=false; _a.style.background='white'; _a.style.color='black'; _a.innerText='🛒 Add to Cart'; }
+  if(_b){ _b.disabled=false; _b.style.background='#fb641b'; _b.style.color='white'; _b.innerText='Buy Now'; }
+}
     document.getElementById('productDetailPage').style.display='block';
     // auto highlight first size
     setTimeout(()=>{ if(validSizes.length>0) window.selectVariant(validSizes[0].size, validSizes[0].price, validSizes[0].offer); },100);
