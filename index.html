@@ -573,7 +573,63 @@ window.selectVariant = function(size, price, offer){
   });
 }
 window.changeDetailQty = function(d){ let el=document.getElementById('detailQty'); let q=parseInt(el.innerText)+d; if(q<1)q=1; el.innerText=q; }
-
+window.updateMenuAccount=function(){
+let b=document.getElementById("menuAccountBox");
+if(!b) return;
+let c=JSON.parse(localStorage.getItem("upharCustomer")||"null");
+if(c){
+b.innerHTML='<div style="padding:12px;background:#e8f5e9;border-radius:10px;margin:10px 0"><b>👋 Hello, '+c.name+'</b><br><small>Customer ID: '+c.customerId+'</small><br><small>📱 '+c.phone+'</small><br><button onclick="logoutCustomer()" style="width:100%;padding:8px;margin-top:8px;background:#fff;border:1px solid #ddd;border-radius:8px">Logout</button></div>';
+}else{
+b.innerHTML='<div onclick="openAccountLogin()" style="padding:12px;background:#f0f0f0;border-radius:10px;margin:10px 0;cursor:pointer;text-align:center"><b>👤 My Account</b><br><small>Login / New ID Banao</small></div>';
+}
+};
+window.openAccountLogin=function(){
+if(typeof closeMenu==="function") closeMenu();
+document.getElementById("accountPopup").style.display="flex";
+};
+window.closeAccountPopup=function(){ document.getElementById("accountPopup").style.display="none"; };
+window.logoutCustomer=function(){ localStorage.removeItem("upharCustomer"); updateMenuAccount(); alert("Logout ho gaya"); };
+let accountConfirmation=null;
+window.sendAccountOTP=async function(){
+let name=document.getElementById("accountFullName").value.trim();
+let phone=document.getElementById("accountMobile").value.trim().replace(/\D/g,'').slice(-10);
+if(!name){ alert("Naam daalo"); return; }
+if(phone.length!=10){ alert("Sahi 10 digit number daalo"); return; }
+if(!window.accountRecaptcha){
+window.accountRecaptcha=new RecaptchaVerifier(auth,'account-recaptcha-container',{size:'invisible'});
+}
+document.getElementById("accountSendBtn").innerText="Bhej rahe hain...";
+try{
+accountConfirmation=await signInWithPhoneNumber(auth,"+91"+phone,window.accountRecaptcha);
+document.getElementById("accountOtpDiv").style.display="block";
+alert("OTP bhej diya gaya hai");
+}catch(e){ alert("Error: "+e.message); }
+document.getElementById("accountSendBtn").innerText="📱 OTP Bhejo";
+};
+window.verifyAccountOTP=async function(){
+let otp=document.getElementById("accountOTP").value.trim();
+let name=document.getElementById("accountFullName").value.trim();
+let phone=document.getElementById("accountMobile").value.trim().replace(/\D/g,'').slice(-10);
+if(otp.length!=6){ alert("6 digit OTP daalo"); return; }
+try{
+let res=await accountConfirmation.confirm(otp);
+let q=await getDocs(collection(db,"customers"));
+let found=null;
+q.forEach(d=>{ if(d.data().phone==phone) found={id:d.id,...d.data()}; });
+let cid="";
+if(found){ cid=found.customerId; }
+else{
+let count=q.size+1001;
+cid="UPHAR-"+count;
+await addDoc(collection(db,"customers"),{customerId:cid,phone:phone,name:name,createdAt:new Date().toISOString()});
+}
+localStorage.setItem("upharCustomer",JSON.stringify({name:name,phone:phone,customerId:cid}));
+closeAccountPopup();
+updateMenuAccount();
+alert("Login ho gaya! ID: "+cid);
+}catch(e){ alert("Galat OTP"); }
+};
+updateMenuAccount();
 loadProducts(); loadDashboard(); handleSharedProduct();
 </script>
 
