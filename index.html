@@ -631,6 +631,43 @@ alert("Login ho gaya! ID: "+cid);
 }catch(e){ alert("Galat OTP"); }
 };
 updateMenuAccount();
+  window.updateCartForLogin=function(){
+let c=null;
+try{ c=JSON.parse(localStorage.getItem("upharCustomer")||"null"); }catch(e){}
+let allBtns=document.querySelectorAll("button");
+let otpBtn=null;
+allBtns.forEach(b=>{ if(b.textContent.includes("OTP Bhejo")) otpBtn=b; });
+let otpBox=document.getElementById("otpDiv");
+if(c){
+if(otpBtn) otpBtn.style.display="none";
+if(otpBox) otpBox.style.display="none";
+// Naam-Number auto bhar do
+let nameInput=document.getElementById("customerName")||document.querySelector('input[placeholder="Full Name"]');
+let phoneInput=document.getElementById("customerPhone")||document.querySelector('input[placeholder="Mobile Number"]');
+if(nameInput) nameInput.value=c.name;
+if(phoneInput) phoneInput.value=c.phone;
+}else{
+if(otpBtn) otpBtn.style.display="";
+if(otpBox) otpBox.style.display="";
+}
+};
+// Cart khulte hi ye chale
+let oldToggleCart=window.toggleCart;
+if(oldToggleCart && !window.toggleCartPatched){
+window.toggleCartPatched=true;
+window.toggleCart=function(){
+oldToggleCart();
+setTimeout(updateCartForLogin,100);
+};
+}
+let oldShowOrder=window.showOrderForm;
+if(oldShowOrder && !window.showOrderPatched){
+window.showOrderPatched=true;
+window.showOrderForm=function(){
+oldShowOrder();
+setTimeout(updateCartForLogin,100);
+};
+}
 loadProducts(); loadDashboard(); handleSharedProduct();
 </script>
 
