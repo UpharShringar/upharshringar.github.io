@@ -771,7 +771,9 @@ loadProducts(); loadDashboard(); handleSharedProduct();
   <div style="position:fixed;bottom:0;left:0;right:0;display:flex;background:white;padding:10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:11;">
     <button id="detailAddCart" style="flex:1;padding:14px;margin-right:8px;background:white;border:1px solid #ddd;border-radius:4px;font-weight:bold;cursor:pointer;">🛒 Add to Cart</button>
     <button id="detailBuyNow" style="flex:1.2;padding:14px;background:#fb641b;color:white;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Buy Now</button>
-    <div style="display:flex;gap:8px;margin-top:8px;">
+    <div style="margin-top:8px;">
+<button onclick="var t=document.getElementById('detailTitle').innerText; var pr=document.getElementById('detailOfferPrice').innerText; window.orderWhatsApp(t,pr)" style="width:100%;padding:12px;background:#25D366;color:white;border:none;border-radius:4px;font-weight:bold;">WhatsApp pe Order</button>
+    </div>
 <button onclick="var t=document.getElementById('detailTitle').innerText; var pr=document.getElementById('detailOfferPrice').innerText; window.orderWhatsApp(t,pr)" style="flex:1;padding:12px;background:#25D366;color:white;border:none;border-radius:4px;font-weight:bold;">WhatsApp pe Order</button>
 <button onclick="var t=document.getElementById('detailTitle').innerText; var pr=document.getElementById('detailOfferPrice').innerText; window.shareProduct(t,pr)" style="flex:1;padding:12px;background:white;color:#581845;border:1px solid #581845;border-radius:4px;font-weight:bold;">📤 Share Karo</button>
 </div>
