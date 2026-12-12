@@ -708,7 +708,36 @@ if(b.textContent.includes("OTP Bhejo")) b.style.display="none";
 }
 }catch(e){}
 },500);  
- 
+window.orderWhatsApp = function(name,price){
+var msg = "Namaste Uphar Shringar & Gifts,%0A Mujhe ye Product chahiye:%0A%0A*"+name+"*%0A Price: Rs "+price+"%0A%0A Kya ye available hai?";
+window.open("https://wa.me/919973750678?text="+msg,"_blank");
+};
+
+window.shareProduct = function(name,price){
+var text = "Uphar Shringar & Gifts se dekho - "+name+" - Sirf Rs "+price+" me! Order karo: https://upharshringar.github.io/";
+if(navigator.share){
+navigator.share({title:"Uphar Shringar & Gifts",text:text,url:"https://upharshringar.github.io/"});
+}else{
+window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+};
+
+var discount = 0;
+window.applyCoupon = function(){
+var c = document.getElementById('couponInput').value.trim().toUpperCase();
+if(c=="DIWALI100"){ discount=100; }
+else if(c=="UPHAR50"){ discount=50; }
+else if(c=="FIRST20"){ discount=20; }
+else{ discount=0; document.getElementById('couponMsg').innerText="Galat Coupon hai"; return; }
+document.getElementById('couponMsg').innerText="Coupon lag gaya! Rs "+discount+" kam ho gaya";
+if(window.updateCartDisplay) window.updateCartDisplay();
+};
+
+window.filterTag = function(tag){
+if(tag=='all'){ window.loadProducts(); return; }
+// baad me tag wala filter yahan lagega
+alert(tag=="new" ? "Naya Aaya Hai wala filter" : "Best Seller wala filter");
+}; 
 loadProducts(); loadDashboard(); handleSharedProduct();
 </script>
 
