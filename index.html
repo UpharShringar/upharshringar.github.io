@@ -740,23 +740,7 @@ else{ discount=0; document.getElementById('couponMsg').innerText="Galat Coupon h
 document.getElementById('couponMsg').innerText="Coupon lag gaya! Rs "+discount+" kam ho gaya";
 if(window.updateCartDisplay) window.updateCartDisplay();
 };
-<script>
-window.coupons = {DIWALI100:100, UPHAR50:50, FIRST20:20};
-window.appliedCoupon = 0;
-window.applyCoupon = function(){
-var c = document.getElementById('couponInput').value.trim().toUpperCase();
-if(window.coupons[c]){
-window.appliedCoupon = window.coupons[c];
-document.getElementById('couponMsg').innerText = "Coupon lag gaya! " + window.appliedCoupon + " Rs off";
-document.getElementById('couponMsg').style.color = "green";
-if(window.updateCartDisplay) window.updateCartDisplay();
-} else {
-window.appliedCoupon = 0;
-document.getElementById('couponMsg').innerText = "Galat Coupon hai";
-document.getElementById('couponMsg').style.color = "red";
-}
-};
-</script>
+
 window.filterTag = function(tag){
 if(tag=='all'){ window.loadProducts(); return; }
 // baad me tag wala filter yahan lagega
