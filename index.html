@@ -768,15 +768,12 @@ loadProducts(); loadDashboard(); handleSharedProduct();
       <span id="detailQty" style="font-weight:bold;flex:1;text-align:center;">1</span>
       <button onclick="window.changeDetailQty(1)" style="width:32px;height:32px;border-radius:50%;background:#e91e63;color:white;border:1px solid #e91e63;font-size:18px;cursor:pointer;">+</button>
     </div>
-  </div>
-  <div style="position:fixed;bottom:0;left:0;right:0;display:flex;background:white;padding:10px;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:11;">
-    <button id="detailAddCart" style="flex:1;padding:14px;margin-right:8px;background:white;border:1px solid #ddd;border-radius:4px;font-weight:bold;cursor:pointer;">🛒 Add to Cart</button>
-    <button id="detailBuyNow" style="flex:1.2;padding:14px;background:#fb641b;color:white;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Buy Now</button>
-    <div style="margin-top:8px;">
-<button onclick="var t=document.getElementById('detailTitle').innerText; var pr=document.getElementById('detailOfferPrice').innerText; window.orderWhatsApp(t,pr)" style="width:100%;padding:12px;background:#25D366;color:white;border:none;border-radius:4px;font-weight:bold;">WhatsApp pe Order</button>
-    </div>
-<button onclick="var t=document.getElementById('detailTitle').innerText; var pr=document.getElementById('detailOfferPrice').innerText; window.orderWhatsApp(t,pr)" style="flex:1;padding:12px;background:#25D366;color:white;border:none;border-radius:4px;font-weight:bold;">WhatsApp pe Order</button>
-
+  </div>    
+<div style="position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 10px 12px;background:white;border-top:1px solid #eee;z-index:20;">
+<button id="detailAddCart" style="flex:1;padding:14px;background:white;color:black;border:1px solid #ccc;border-radius:8px;font-weight:bold;font-size:16px;">Add to cart</button>
+<button id="detailBuyNow" style="flex:1;padding:14px;background:#FFC107;color:black;border:none;border-radius:8px;font-weight:bold;font-size:16px;">Buy Now</button>
+<button onclick="var t=document.getElementById('detailTitle').innerText; var pr=document.getElementById('detailOfferPrice').innerText; window.orderWhatsApp(t,pr)" style="position:absolute;left:50%;top:0px;transform:translate(-50%,-50%);width:56px;height:56px;background:#25D366;border:2px solid white;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,0.3);z-index:30;"><svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm-3.2 6.2c-.2 0-.5 0-.7.3-.2.3-.9.9-.9 2.1s.9 2.5 1 2.7c.1.2 1.8 2.9 4.4 3.9 2.2.9 2.7.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.3-.1-.1-.2-.2-.4-.3l-1.9-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.3 0-.5.1-.6l.6-.7c.1-.1.1-.3 0-.4l-.9-2.1c-.1-.2-.2-.3-.4-.3h-.4z"/></svg></button>
+</div>
 </div>
   </div>
 </div>
