@@ -1,17 +1,14 @@
-{
-  "name": "Uphar Shringar & Gifts",
-  "short_name": "Uphar S&G",
-  "description": "Best gift, toys and shringar items in Narkatiaganj",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#FFFFF",
-  "theme_color": "#581845",
-  "icons": [
-    {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
+"icons": [
+  {
+    "src": "icon.png",
+    "sizes": "192x192",
+    "type": "image/png",
+    "purpose": "any"
+  },
+  {
+    "src": "icon.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any maskable"
+  }
+]
