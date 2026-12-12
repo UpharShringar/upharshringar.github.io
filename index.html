@@ -45,13 +45,22 @@ header{background:#e91e63;color:white;padding:15px;text-align:center;font-size:2
 <meta name="theme-color" content="#581845">
 </head>
 <body>
-<div id="splashScreen" style="position:fixed; inset:0; width:100vw; height:100vh; background:#FFFFFF; z-index:99999; margin:0; padding:0;">
-<img src="splash.png" style="width:100vw; height:100vh; object-fit:cover; display:block;">
+<div id="splashScreen" style="position:fixed;inset:0;width:100vw;height:100vh;background:#FFFFFF;z-index:99999;margin:0;display:flex;align-items:center;justify-content:center;">
+<img id="splashImg" src="icon.png" style="width:220px;height:220px;object-fit:contain;display:block;">
 </div>
 <script>
 setTimeout(function(){
-  var s=document.getElementById('splashScreen');
-  if(s){ s.style.transition='0.5s'; s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; },500); }
+var img=document.getElementById('splashImg');
+var s=document.getElementById('splashScreen');
+img.src='splash.png';
+img.style.width='100vw';
+img.style.height='100vh';
+img.style.objectFit='cover';
+s.style.background='#581845';
+},1000);
+setTimeout(function(){
+var s=document.getElementById('splashScreen');
+if(s){s.style.transition='0.5s';s.style.opacity='0';setTimeout(function(){s.style.display='none';},500);}
 },2500);
 </script>
 
