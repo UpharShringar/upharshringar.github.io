@@ -584,9 +584,9 @@ colorLabel.innerText = 'Selected Colour: Colour ' + ((window.currentImgIndex||0)
  p.colors.forEach((c)=>{ cHtml += `<button data-color="${c}" onclick="window.selectColor('${c}')" style="width:32px;height:32px;border-radius:50%;border:2px solid #ccc;background:${c.toLowerCase()==='multi'?'purple':c};margin:3px;"></button>`; });     
       colorsDiv.innerHTML=cHtml;
     }else if(colorsSec){ colorsSec.style.display='none'; }
+    document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); toggleCart(); };
+document.getElementById('detailBuyNow').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; buyNow(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); };
     
-    document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')',
-    document.getElementById('detailBuyNow').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; buyNow(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')',
     if(p.outOfStock){
   let _a=document.getElementById('detailAddCart');
   let _b=document.getElementById('detailBuyNow');
