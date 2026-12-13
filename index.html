@@ -584,8 +584,8 @@ colorLabel.innerText = 'Selected Colour: Colour ' + ((window.currentImgIndex||0)
       colorsDiv.innerHTML=cHtml;
     }else if(colorsSec){ colorsSec.style.display='none'; }
     
-    document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' ('+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); toggleCart(); };
-    document.getElementById('detailBuyNow').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; buyNow(p.name+' ('+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); };
+    document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' (Colour '+((window.currentImgIndex||0)+1)+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); toggleCart(); };
+    document.getElementById('detailBuyNow').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; buyNow(p.name+' (Colour '+((window.currentImgIndex||0)+1)+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); };
     if(p.outOfStock){
   let _a=document.getElementById('detailAddCart');
   let _b=document.getElementById('detailBuyNow');
@@ -605,6 +605,7 @@ colorLabel.innerText = 'Selected Colour: Colour ' + ((window.currentImgIndex||0)
 window.showDetailImage = function(idx){
   if(!window.currentDetailImages || !window.currentDetailImages[idx]) return;
   window.currentImgIndex = idx;
+  var cl = document.getElementById('selectedColorLabel'); if(cl) cl.innerText = 'Selected Colour: Colour ' + (idx+1);
   document.getElementById('detailMainImg').src = window.currentDetailImages[idx];
   document.querySelectorAll('#detailSliderDots span').forEach((d,i)=>{
     d.style.background = i===idx ? '#2874f0' : '#ccc';
