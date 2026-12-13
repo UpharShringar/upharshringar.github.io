@@ -605,6 +605,26 @@ window.showDetailImage = function(idx){
     t.style.border = i===idx ? '2px solid #2874f0' : '1px solid #e0e0e0';
   });
 }
+ // SWIPE SLIDE - detail photo
+var swipeX = 0;
+var mainImgForSwipe = document.getElementById('detailMainImg');
+if(mainImgForSwipe){
+mainImgForSwipe.style.touchAction = 'pan-y';
+mainImgForSwipe.addEventListener('touchstart', function(e){
+swipeX = e.touches[0].clientX;
+});
+mainImgForSwipe.addEventListener('touchend', function(e){
+var dx = e.changedTouches[0].clientX - swipeX;
+var imgs = window.currentDetailImages || [];
+var cur = window.currentImgIndex || 0;
+if(dx < -50 && cur < imgs.length - 1){
+window.showDetailImage(cur + 1);
+}
+if(dx > 50 && cur > 0){
+window.showDetailImage(cur - 1);
+}
+});
+} 
 window.closeProductDetail = function(){ document.getElementById('productDetailPage').style.display='none'; }
 window.selectVariant = function(size, price, offer){
   currentSelectedSize={size:size, price:price, offer:offer};
