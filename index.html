@@ -581,12 +581,12 @@ colorLabel.innerText = 'Selected Colour: Colour ' + ((window.currentImgIndex||0)
     if(p.colors && p.colors.length>0 && colorsDiv){
       colorsSec.style.display='block';
       let cHtml='';
-      p.colors.forEach((c)=>{ cHtml += `<button data-color="${c}" onclick="window.selectColor('${c}')" style="padding:8px 14px;border:1px solid #e0e0e0;border-radius:20px;background:#fff;margin:3px;">${c}</button>`; });
+      p.colors.forEach((c)=>{ var col=c.toLowerCase(); if(col=='multi') col='linear-gradient(90deg,red,orange,green,blue,purple)'; else if(col=='maroon') col='#800000'; else if(col=='golden') col='#D4AF37'; else if(col=='silver') col='#C0C0C0'; cHtml += '<button data-color="'+c+'" onclick="window.selectColor(\''+c+'\')" title="'+c+'" style="width:32px;height:32px;border-radius:50%;border:2px solid #ccc;background:'+col+';margin:3px;cursor:pointer;"></button>'; });
       colorsDiv.innerHTML=cHtml;
     }else if(colorsSec){ colorsSec.style.display='none'; }
     
-    document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' (Colour '+((window.currentImgIndex||0)+1)+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); toggleCart(); };
-    document.getElementById('detailBuyNow').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; buyNow(p.name+' (Colour '+((window.currentImgIndex||0)+1)+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); };
+    document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')',
+    document.getElementById('detailBuyNow').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; buyNow(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')',
     if(p.outOfStock){
   let _a=document.getElementById('detailAddCart');
   let _b=document.getElementById('detailBuyNow');
