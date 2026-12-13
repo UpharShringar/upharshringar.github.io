@@ -637,6 +637,7 @@ window.showDetailImage(cur - 1);
 });
 } 
 window.closeProductDetail = function(){ document.getElementById('productDetailPage').style.display='none'; }
+  window.selectColor = function(c){ window.selectedColor=c; document.querySelectorAll('#detailColors button').forEach(b=>{ b.style.border = b.getAttribute('data-color')===c ? '3px solid #2874f0' : '2px solid #ccc'; }); };
 window.selectVariant = function(size, price, offer){
   currentSelectedSize={size:size, price:price, offer:offer};
   document.getElementById('detailOfferPrice').innerText='₹'+offer;
