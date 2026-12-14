@@ -346,13 +346,13 @@ window.sendOTP = async function(){
   try{
     confirmationResult=await signInWithPhoneNumber(auth,"+91"+phone,window.recaptchaVerifier);
     document.getElementById("otpDiv").style.display="block";
-    alert("OTP bhej diya gaya hai");
-  }catch(e){ alert("Error: "+e.message); document.getElementById("sendOtpBtn").innerText="📲 OTP Bhejo"; }
+    alert("OTP Sent Successfully");
+  }catch(e){ alert("Error: "+e.message); document.getElementById("sendOtpBtn").innerText="📲 Sent OTP"; }
 }
 
 window.verifyOTP = async function(){
   let otp=document.getElementById("custOTP").value.trim();
-  if(otp.length!=6){ alert("6 digit OTP daalo"); return; }
+  if(otp.length!=6){ alert("Enter 6 Digit OTP"); return; }
   try{
     let res=await confirmationResult.confirm(otp);
     let phone=res.user.phoneNumber.replace("+91","");
@@ -369,8 +369,8 @@ window.verifyOTP = async function(){
     }
     document.getElementById("custInfo").innerText="✅ Verified - Customer ID: "+currentCustomerId;
     document.getElementById("otpDiv").style.display="none";
-    alert("Login ho gaya! ID: "+currentCustomerId);
-  }catch(e){ alert("Galat OTP"); }
+    alert("OTP Verified! ID: "+currentCustomerId);
+  }catch(e){ alert("Incorrect OTP"); }
 }
 window.placeOrder = async function(){
   const name=document.getElementById("fullname").value;
