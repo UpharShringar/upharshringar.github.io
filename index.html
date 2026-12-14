@@ -775,7 +775,7 @@ if(c=="UPNEW"){ discount=100; }
 else if(c=="UPHAR50"){ discount=50; }
 else if(c=="FIRST20"){ discount=20; }
 else{ discount=0; document.getElementById('couponMsg').innerText="Invalid Coupon Code"; return; }
-document.getElementById('couponMsg').innerText="Coupon Applied Successfully! "Rs "+" discount applied";
+document.getElementById('couponMsg').innerText="Coupon Applied Successfully! Rs "+discount+" discount applied";
 var el = document.getElementById('cartTotal') || document.getElementById('grandTotal') || document.getElementById('totalAmount') || document.getElementById('orderTotal') || document.getElementById('totalPrice');
 if(el){
 if(!el.dataset.orig) el.dataset.orig = el.innerText.replace(/[^0-9]/g,'');
