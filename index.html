@@ -162,7 +162,7 @@ if(s){ s.style.transition='0.5s'; s.style.opacity='0'; setTimeout(function(){ s.
 <input id="mobile" type="tel" placeholder="Mobile Number" style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:5px;">
   <button onclick="sendOTP()" id="sendOtpBtn" style="width:100%;padding:10px;margin:8px 0;background:#2874f0;color:white;border:none;border-radius:5px;font-weight:bold;">📲 Send OTP</button>
 <div id="otpDiv" style="display:none;">
-<input id="custOTP" type="tel" placeholder="6 Digit OTP Daalein" maxlength="6" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px;">
+<input id="custOTP" type="tel" placeholder="Enter OTP" maxlength="6" style="width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px;">
 <button onclick="verifyOTP()" style="width:100%;padding:10px;background:green;color:white;border:none;border-radius:5px;font-weight:bold;">✅ Verify OTP</button>
 </div>
 <div id="recaptcha-container"></div>
@@ -182,7 +182,7 @@ if(s){ s.style.transition='0.5s'; s.style.opacity='0'; setTimeout(function(){ s.
   <div style="background:white;padding:10px;border:1px dashed #581845;border-radius:8px;margin:10px 0;">
 <p style="margin:0;font-weight:bold;">Coupon Code</p>
 <div style="display:flex;gap:8px;margin-top:8px;">
-<input id="couponInput" type="text" placeholder="DIWALI100 likho" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:6px;">
+<input id="couponInput" type="text" placeholder="placeholder=""" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:6px;">
 <button onclick="window.applyCoupon()" style="padding:10px 16px;background:#581845;color:white;border:none;border-radius:6px;font-weight:bold;">Apply</button>
 </div>
 <p id="couponMsg" style="font-size:13px;margin:6px 0 0;"></p>
@@ -456,7 +456,6 @@ window.loadProducts = async function(){
     let discount = first.price>0 ? Math.round((first.price-first.offer)/first.price*100) : 0;
     let offTag = first.offer < first.price ? '<div style="position:absolute;top:6px;left:6px;background:#e91e63;color:white;padding:2px 6px;border-radius:3px;font-size:10px;z-index:2;">' + discount + '% OFF</div>' : '';
     products.innerHTML+=`<div class="card" data-product-id="${doc.id}" onclick="openProductDetail('${doc.id}')">
-    ${p.outOfStock ? '<div style="position:absolute;top:8px;right:8px;background:red;color:#fff;font-size:10px;padding:3px 4px;border-radius:10px;z-index:5;white-space:nowrap">Out of Stock</div>' : ''}
 ${offTag}
 <img src="${p.image}" loading="lazy">
 <h3>${p.name}</h3>
