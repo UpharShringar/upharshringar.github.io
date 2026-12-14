@@ -182,7 +182,7 @@ if(s){ s.style.transition='0.5s'; s.style.opacity='0'; setTimeout(function(){ s.
   <div style="background:white;padding:10px;border:1px dashed #581845;border-radius:8px;margin:10px 0;">
 <p style="margin:0;font-weight:bold;">Coupon Code</p>
 <div style="display:flex;gap:8px;margin-top:8px;">
-<input id="couponInput" type="text" placeholder="placeholder=""" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:6px;">
+<input id="couponInput" type="text" placeholder="Enter Coupon Code=""" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:6px;">
 <button onclick="window.applyCoupon()" style="padding:10px 16px;background:#581845;color:white;border:none;border-radius:6px;font-weight:bold;">Apply</button>
 </div>
 <p id="couponMsg" style="font-size:13px;margin:6px 0 0;"></p>
@@ -242,6 +242,12 @@ function toggleCart(){
   let drawer=document.getElementById("cartDrawer");
   let overlay=document.getElementById("cartOverlay");
   if(!drawer) return;
+  var acctBox = document.getElementById('menuAccountBox');
+var isLogged = acctBox && acctBox.innerText.includes('UPHAR-');
+var cartOtpBtn = document.getElementById('sendOtpBtn');
+if(cartOtpBtn) cartOtpBtn.style.display = isLogged ? 'none' : 'block';
+var cartOtpDiv = document.getElementById('otpDiv');
+if(cartOtpDiv && isLogged) cartOtpDiv.style.display = 'none';
   if(drawer.style.display==="block"){ drawer.style.display="none"; if(overlay) overlay.style.display="none"; }
   else { drawer.style.display="block"; if(overlay) overlay.style.display="block"; }
 }
