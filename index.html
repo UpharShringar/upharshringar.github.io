@@ -249,7 +249,7 @@ if(cartOtpBtn) cartOtpBtn.style.display = isLogged ? 'none' : 'block';
 var cartOtpDiv = document.getElementById('otpDiv');
 if(cartOtpDiv && isLogged) cartOtpDiv.style.display = 'none';
   if(drawer.style.display==="block"){ drawer.style.display="none"; if(overlay) overlay.style.display="none"; }
-  else { drawer.style.display="block"; if(overlay) overlay.style.display="block"; }
+ else { drawer.style.display="block"; if(overlay) overlay.style.display="block"; if(cart.length>0){ document.getElementById('orderFormDiv').style.display='block'; } }
 }
 function showOrderForm(){
   var items=document.getElementById('cartItems').innerHTML;
