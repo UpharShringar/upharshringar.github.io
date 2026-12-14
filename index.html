@@ -565,6 +565,8 @@ window.openProductDetail = function(docId){
       thumbsDiv.style.background='white';
       sliderDots.insertAdjacentElement('afterend', thumbsDiv);
     }
+    var cs = document.getElementById('detailColorsSection');
+if(cs){ thumbsDiv.insertAdjacentElement('afterend', cs); cs.style.marginTop='8px'; cs.style.padding='10px'; cs.style.background='white'; }
     thumbsDiv.innerHTML = thumbsHtml;
     // Colors
     let colorsDiv = document.getElementById('detailColors');
