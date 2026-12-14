@@ -672,17 +672,17 @@ window.sendAccountOTP=async function(){
 let name=document.getElementById("accountFullName").value.trim();
 let phone=document.getElementById("accountMobile").value.trim().replace(/\D/g,'').slice(-10);
 if(!name){ alert("Naam daalo"); return; }
-if(phone.length!=10){ alert("Sahi 10 digit number daalo"); return; }
+if(phone.length!=10){ alert("Enter a valid 10-digit number"); return; }
 if(!window.accountRecaptcha){
 window.accountRecaptcha=new RecaptchaVerifier(auth,'account-recaptcha-container',{size:'invisible'});
 }
-document.getElementById("accountSendBtn").innerText="Bhej rahe hain...";
+document.getElementById("accountSendBtn").innerText="OTP has been sent...";
 try{
 accountConfirmation=await signInWithPhoneNumber(auth,"+91"+phone,window.accountRecaptcha);
 document.getElementById("accountOtpDiv").style.display="block";
-alert("OTP bhej diya gaya hai");
+alert("OTP Sent Successfully");
 }catch(e){ alert("Error: "+e.message); }
-document.getElementById("accountSendBtn").innerText="📱 OTP Bhejo";
+document.getElementById("accountSendBtn").innerText="📱 Sent OTP";
 };
 window.verifyAccountOTP=async function(){
 let otp=document.getElementById("accountOTP").value.trim();
@@ -705,7 +705,7 @@ localStorage.setItem("upharCustomer",JSON.stringify({name:name,phone:phone,custo
 closeAccountPopup();
 updateMenuAccount();
 alert("Login ho gaya! ID: "+cid);
-}catch(e){ alert("Galat OTP"); }
+}catch(e){ alert("Incorrect OTP"); }
 };
 updateMenuAccount();
   window.updateCartForLogin=function(){
@@ -771,11 +771,11 @@ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 var discount = 0;
 window.applyCoupon = function(){
 var c = document.getElementById('couponInput').value.trim().toUpperCase();
-if(c=="DIWALI100"){ discount=100; }
+if(c=="UPNEW"){ discount=100; }
 else if(c=="UPHAR50"){ discount=50; }
 else if(c=="FIRST20"){ discount=20; }
-else{ discount=0; document.getElementById('couponMsg').innerText="Galat Coupon hai"; return; }
-document.getElementById('couponMsg').innerText="Coupon lag gaya! Rs "+discount+" kam ho gaya";
+else{ discount=0; document.getElementById('couponMsg').innerText="Invalid Coupon Code"; return; }
+document.getElementById('couponMsg').innerText="Coupon Applied Successfully! "Rs "+" discount applied";
 var el = document.getElementById('cartTotal') || document.getElementById('grandTotal') || document.getElementById('totalAmount') || document.getElementById('orderTotal') || document.getElementById('totalPrice');
 if(el){
 if(!el.dataset.orig) el.dataset.orig = el.innerText.replace(/[^0-9]/g,'');
