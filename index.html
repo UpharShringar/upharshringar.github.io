@@ -566,15 +566,6 @@ window.openProductDetail = function(docId){
       sliderDots.insertAdjacentElement('afterend', thumbsDiv);
     }
     thumbsDiv.innerHTML = thumbsHtml;
-    // SELECTED COLOUR LABEL
-var colorLabel = document.getElementById('selectedColorLabel');
-if(!colorLabel){
-colorLabel = document.createElement('div');
-colorLabel.id = 'selectedColorLabel';
-colorLabel.style.cssText = 'padding:8px 10px;font-weight:700;font-size:15px;background:white;';
-thumbsDiv.insertAdjacentElement('afterend', colorLabel);
-}
-colorLabel.innerText = 'Selected Colour: Colour ' + ((window.currentImgIndex||0)+1);
     // Colors
     let colorsDiv = document.getElementById('detailColors');
     let colorsSec = document.getElementById('detailColorsSection');
