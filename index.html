@@ -765,10 +765,11 @@ window.orderWhatsApp = function(name,price){
 var msg = "Namaste Uphar Shringar & Gifts,%0A Mujhe ye Product chahiye:%0A%0A*"+name+"*%0A Price: Rs "+price+"%0A%0A Kya ye available hai?";
 window.open("https://wa.me/919973750678?text="+msg,"_blank");
 };
- window.shareProduct = function(name,price){
-  var text = "Uphar Shringar & Gifts se dekho - " + name + " - Sirf Rs " + price + " me! Order karo: https://upharshringar.github.io/";
+ window.shareProduct = function(name,price,id){
+  var link = id ? "https://upharshringar.github.io/?product=" + id : "https://upharshringar.github.io/";
+  var text = "Uphar Shringar & Gifts se dekho - " + name + " - Sirf Rs " + price + " me! Order karo:";
   if(navigator.share){
-    navigator.share({title:"Uphar Shringar & Gifts", text:text, url:"https://upharshringar.github.io/"}).catch(function(){
+    navigator.share({title:"Uphar Shringar & Gifts", text:text, url:link}).catch(function(){
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
     });
   }else{
@@ -779,7 +780,7 @@ window.shareCurrentProduct = function(){
   var p = currentDetailProduct;
   if(!p) return;
   var pr = document.getElementById('detailOfferPrice') ? document.getElementById('detailOfferPrice').innerText : '';
-  window.shareProduct(p.name, pr);
+  window.shareProduct(p.name, pr, p.id);
 }; 
 var discount = 0;
 window.applyCoupon = function(){
