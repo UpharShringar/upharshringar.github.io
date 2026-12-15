@@ -59,15 +59,6 @@ object-fit:contain; background:#fff;
 </style> 
 </head>
 <body>
-<div id="splashScreen" style="position:fixed;inset:0;width:100vw;height:100vh;background:#581845;z-index:99999;margin:0;padding:0;display:flex;align-items:center;justify-content:center;">
-<img id="splashImg" src="splash.png" style="width:100vw;height:100vh;object-fit:cover;display:block;">
-</div>
-<script>
-setTimeout(function(){
-var s=document.getElementById('splashScreen');
-if(s){ s.style.transition='0.5s'; s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; },500); }
-},1200);
-</script>
 
 <header style="background:#581845; color:white; padding:26px 15px 12px 15px; display:flex; align-items:center; gap:15px; position:sticky; top:0; z-index:998; width:100%;">
 <div style="font-size:26px; cursor:pointer;" onclick="openMenu()">☰</div>
