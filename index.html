@@ -786,6 +786,22 @@ if(tag=='all'){ window.loadProducts(); return; }
 // baad me tag wala filter yahan lagega
 alert(tag=="new" ? "Naya Aaya Hai wala filter" : "Best Seller wala filter");
 }; 
+window.shareCurrentProduct = function(){
+  try{
+    var p = currentDetailProduct;
+    if(!p){ alert('Product not found'); return; }
+    var link = location.origin + location.pathname + '?product=' + p.id;
+    var price = document.getElementById('detailOfferPrice') ? document.getElementById('detailOfferPrice').innerText : '';
+    var text = p.name + ' - ' + price + ' ' + link;
+    if(navigator.share){
+      navigator.share({title:p.name, text:text, url:link}).catch(function(){
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+      });
+    } else {
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+  }catch(e){ alert('Share error: ' + e.message); }
+};  
 loadProducts(); loadDashboard(); handleSharedProduct();
 </script>
 
