@@ -765,6 +765,22 @@ window.orderWhatsApp = function(name,price){
 var msg = "Namaste Uphar Shringar & Gifts,%0A Mujhe ye Product chahiye:%0A%0A*"+name+"*%0A Price: Rs "+price+"%0A%0A Kya ye available hai?";
 window.open("https://wa.me/919973750678?text="+msg,"_blank");
 };
+ window.shareProduct = function(name,price){
+  var text = "Uphar Shringar & Gifts se dekho - " + name + " - Sirf Rs " + price + " me! Order karo: https://upharshringar.github.io/";
+  if(navigator.share){
+    navigator.share({title:"Uphar Shringar & Gifts", text:text, url:"https://upharshringar.github.io/"}).catch(function(){
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    });
+  }else{
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  }
+};
+window.shareCurrentProduct = function(){
+  var p = currentDetailProduct;
+  if(!p) return;
+  var pr = document.getElementById('detailOfferPrice') ? document.getElementById('detailOfferPrice').innerText : '';
+  window.shareProduct(p.name, pr);
+}; 
 var discount = 0;
 window.applyCoupon = function(){
 var c = document.getElementById('couponInput').value.trim().toUpperCase();
@@ -785,23 +801,7 @@ window.filterTag = function(tag){
 if(tag=='all'){ window.loadProducts(); return; }
 // baad me tag wala filter yahan lagega
 alert(tag=="new" ? "Naya Aaya Hai wala filter" : "Best Seller wala filter");
-}; 
-window.shareCurrentProduct = function(){
-  try{
-    var p = currentDetailProduct;
-    if(!p){ alert('Product not found'); return; }
-    var link = location.origin + location.pathname + '?product=' + p.id;
-    var price = document.getElementById('detailOfferPrice') ? document.getElementById('detailOfferPrice').innerText : '';
-    var text = p.name + ' - ' + price + ' ' + link;
-    if(navigator.share){
-      navigator.share({title:p.name, text:text, url:link}).catch(function(){
-        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-      });
-    } else {
-      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-    }
-  }catch(e){ alert('Share error: ' + e.message); }
-};  
+};
 loadProducts(); loadDashboard(); handleSharedProduct();
 </script>
 
