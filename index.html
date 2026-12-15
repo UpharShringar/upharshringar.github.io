@@ -770,10 +770,10 @@ window.open("https://wa.me/919973750678?text="+msg,"_blank");
   var text = "Uphar Shringar & Gifts se dekho - " + name + " - Sirf Rs " + price + " me! Order karo:";
   if(navigator.share){
     navigator.share({title:"Uphar Shringar & Gifts", text:text, url:link}).catch(function(){
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + link)
     });
   }else{
-    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + link)
   }
 };
 window.shareCurrentProduct = function(){
