@@ -402,6 +402,7 @@ window.placeOrder = async function(){
   const phone=document.getElementById("mobile").value;
   const address=document.getElementById("address").value;
   const payment=document.getElementById("payment").value;
+  alert("name="+name+" | phone="+phone+" | otp="+isOTPVerified+" | logged="+_logged+" | pay="+payment+" | paid="+isUPIPaid);
   if(!name||!phone||!address){ alert("⚠️ Please fill all details"); return; }
   let _logged = localStorage.getItem("upharCustomer");
 if(!isOTPVerified && !_logged){ alert("Pehle OTP Verify karo!"); return; }
