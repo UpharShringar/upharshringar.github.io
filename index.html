@@ -593,7 +593,7 @@ if(cs){ thumbsDiv.insertAdjacentElement('afterend', cs); cs.style.marginTop='8px
     }else if(colorsSec){ colorsSec.style.display='none'; }
     document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); };
 document.getElementById('detailBuyNow').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; buyNow(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); };
-    
+   document.getElementById('detailBuyNow').addEventListener('click', function(){ setTimeout(function(){ toggleCart(); }, 100); }); 
     if(p.outOfStock){
   let _a=document.getElementById('detailAddCart');
   let _b=document.getElementById('detailBuyNow');
