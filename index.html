@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+FX<!DOCTYPE html>
 <html lang="en">
 <head><!-- PLAYABLE_TOUCH_PATCH_V1 --><script>
 (function() {
@@ -173,7 +173,8 @@ document.getElementById('splash2').style.display='none';
 <p id="custInfo" style="color:green;font-weight:bold;"></p>
 <textarea id="address" placeholder="Full Address" style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:5px;"></textarea>
 <select id="payment" onchange="openUPIPayment()" style="width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc; font-size:16px; background:white;">
-<option value="">Select Payment Method</option><option value="Google Pay">Google Pay</option><option value="PhonePe">PhonePe</option><option value="Paytm">Paytm</option>
+<option value="">Select Payment Method</option><option value="Google Pay">Google Pay</option><option value="PhonePe">PhonePe</option><option value="Paytm">Paytm</option><option value="QR Code">📷 QR Code</option>
+  
 </select>
 <div id="paymentQR" style="display:none; text-align:center; margin:15px 0; padding:15px; border:2px dashed #581845; border-radius:12px; background:#fff0f5;">
 <h3>📱 Payment QR Code</h3><p>Total: ₹<span id="qrAmount">0</span> - QR Scan Karo</p>
@@ -314,14 +315,14 @@ window.shareProduct = function(id, name, price){
 
 var isUPIPaid=false;
 function openUPIPayment(){
-  var pay=document.getElementById("payment").value;
-  var box=document.getElementById("paymentQR");
-  var tot=document.getElementById("cartTotal").innerText||"1"; if(tot=="0") tot="1";
-  document.getElementById("qrAmount").innerText=tot;
-  document.querySelectorAll(".payAmount").forEach(e=>e.innerText=tot);
-  document.getElementById("appName").innerText=pay||"UPI App";
-  if(pay==="Google Pay"||pay==="PhonePe"||pay==="Paytm"){box.style.display="block"; isUPIPaid=false;}
-  else{box.style.display="none"; isUPIPaid=false; if(pay==="COD"){isUPIPaid=true;}}
+var pay=document.getElementById("payment").value;
+var box=document.getElementById("paymentQR");
+var tot=document.getElementById("cartTotal").innerText||"1"; if(tot=="0") tot="1";
+document.getElementById("qrAmount").innerText=tot;
+document.querySelectorAll(".payAmount").forEach(e=>e.innerText=tot);
+document.getElementById("appName").innerText=pay||"UPI App";
+if(pay==="QR Code"){box.style.display="block"; isUPIPaid=false;}
+else{box.style.display="none"; isUPIPaid=false; if(pay==="COD"){isUPIPaid=true;}}
 }
 function payWithUPI(){
   var tot=document.getElementById("cartTotal").innerText||"1"; if(tot=="0") tot="1";
