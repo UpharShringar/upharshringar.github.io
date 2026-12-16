@@ -373,6 +373,7 @@ window.sendOTP = async function(){
     confirmationResult=await signInWithPhoneNumber(auth,"+91"+phone,window.recaptchaVerifier);
     document.getElementById("otpDiv").style.display="block";
     alert("OTP Sent Successfully");
+    document.getElementById("sendOtpBtn").innerText="📲 Send OTP";
   }catch(e){ alert("Error: "+e.message); document.getElementById("sendOtpBtn").innerText="📲 Sent OTP"; }
 }
 
@@ -395,6 +396,7 @@ window.verifyOTP = async function(){
     }
     document.getElementById("custInfo").innerText="✅ Verified - Customer ID: "+currentCustomerId;
     document.getElementById("otpDiv").style.display="none";
+    document.getElementById("sendOtpBtn").style.display="none";
     alert("OTP Verified! ID: "+currentCustomerId);
   }catch(e){ alert("Incorrect OTP"); }
 }
