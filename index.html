@@ -327,7 +327,7 @@ box.style.display="block";
 if(img) img.style.display="block";
 isUPIPaid=false;
 }
-else if(pay==="【entity-Google Pay¦canonical_name=Google Pay】"||pay==="PhonePe"||pay==="Paytm"){
+else if(pay==="Google Pay"||pay==="PhonePe"||pay==="Paytm"){
 box.style.display="block";
 if(img) img.style.display="none";
 if(btns[0]) btns[0].innerText="Pay ₹"+tot+" - "+pay;
@@ -367,7 +367,7 @@ window.sendOTP = async function(){
   if(!window.recaptchaVerifier){
     window.recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'});
   }
-  document.getElementById("sendOtpBtn").innerText="Bhej rahe hain...";
+  document.getElementById("sendOtpBtn").innerText="Sending OTP...";
   try{
     confirmationResult=await signInWithPhoneNumber(auth,"+91"+phone,window.recaptchaVerifier);
     document.getElementById("otpDiv").style.display="block";
