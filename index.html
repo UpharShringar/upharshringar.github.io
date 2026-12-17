@@ -277,6 +277,7 @@ function showOrderForm(){
 }
 function renderCart(){
 total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+ localStorage.setItem("upharCart",JSON.stringify(cart)); 
 document.getElementById("cartCount").innerText=cart.reduce((s,i)=>s+i.qty,0);
 updateCartTotal();
 if(cart.length==0){document.getElementById("cartItems").innerHTML="No items in cart";return;}
@@ -303,6 +304,7 @@ let old=cart.find(i=>i.name==name&&i.price==Number(price));
 if(old)old.qty+=quantity;else cart.push({name:name,price:Number(price),mrp:mrp,qty:quantity,image:img});
 renderCart();
 }
+  try{let _saved=JSON.parse(localStorage.getItem("upharCart")||"[]");if(_saved.length>0){cart=_saved;renderCart();}}catch(e){}
 function buyNow(name,price,q){
   let quantity=parseInt(q)||1; if(quantity<1) quantity=1;
   cart=[]; total=0;
@@ -314,6 +316,7 @@ function buyNow(name,price,q){
 function clearCart(ask){
 if(ask && cart.length>0 && !confirm("Clear all items from cart?")) return;
   cart=[]; total=0;
+  localStorage.removeItem("upharCart");
   document.getElementById("cartItems").innerHTML="No items in cart";
   updateCartTotal();
   document.getElementById("cartCount").innerText="0";
