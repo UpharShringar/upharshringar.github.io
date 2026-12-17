@@ -163,7 +163,7 @@ document.getElementById('splash2').style.display='none';
 <p style="font-size:15px;margin:5px 0;">Delivery Charge: <b id="deliveryChargeText">₹0</b></p>
 <p id="freeDeliveryMsg" style="color:green;font-size:13px;margin:5px 0;"></p>
 <p style="font-size:18px;"><b>Total: ₹<span id="cartTotal">0</span></b></p>
-<button onclick="clearCart()" style="width:100%; padding:12px; background:red; color:white; border:none; border-radius:8px; margin-top:10px;">🗑️ Clear Cart</button>
+<button onclick="clearCart(true)" style="width:100%; padding:12px; background:red; color:white; border:none; border-radius:8px; margin-top:10px;">🗑️ Clear Cart</button>
 <div id="orderFormDiv" style="display:block;">
 <h3>📦 Order Details</h3>
 <input id="fullname" type="text" placeholder="Full Name" style="width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:5px;">
@@ -311,7 +311,8 @@ function buyNow(name,price,q){
   document.getElementById("fullname").scrollIntoView({behavior:"smooth"});
   showOrderForm();
 }
-function clearCart(){
+function clearCart(ask){
+if(ask && cart.length>0 && !confirm("Clear all items from cart?")) return;
   cart=[]; total=0;
   document.getElementById("cartItems").innerHTML="No items in cart";
   updateCartTotal();
