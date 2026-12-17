@@ -275,14 +275,33 @@ function showOrderForm(){
   document.getElementById('orderFormDiv').style.display='block';
   document.getElementById('orderFormDiv').scrollIntoView({behavior:"smooth"});
 }
+function renderCart(){
+total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+document.getElementById("cartCount").innerText=cart.reduce((s,i)=>s+i.qty,0);
+updateCartTotal();
+if(cart.length==0){document.getElementById("cartItems").innerHTML="No items in cart";return;}
+document.getElementById("cartItems").innerHTML=cart.map((item,i)=>`
+<div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eee;">
+<img src="${item.image||''}" style="width:75px;height:75px;object-fit:contain;border:1px solid #eee;border-radius:8px;">
+<div style="flex:1;min-width:0;">
+<div style="font-size:14px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</div>
+<div style="margin:5px 0;"><b>₹${item.price*item.qty}</b> ${item.mrp>item.price?`<span style="text-decoration:line-through;color:gray;font-size:12px;">₹${item.mrp*item.qty}</span> <span style="color:green;font-size:12px;font-weight:bold;">${Math.round((item.mrp-item.price)/item.mrp*100)}% OFF</span>`:''}</div>
+<div style="display:flex;align-items:center;gap:8px;">
+<button onclick="changeCartQty(${i},-1)" style="width:28px;height:28px;border:1px solid #ccc;background:white;border-radius:6px;">-</button>
+<b>${item.qty}</b>
+<button onclick="changeCartQty(${i},1)" style="width:28px;height:28px;border:1px solid #ccc;background:white;border-radius:6px;">+</button>
+<button onclick="removeCartItem(${i})" style="margin-left:auto;padding:6px 12px;border:1px solid #ccc;background:white;border-radius:6px;font-weight:bold;">Remove</button>
+</div></div></div>`).join("");
+}
+window.changeCartQty=function(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);renderCart();}
+window.removeCartItem=function(i){cart.splice(i,1);renderCart();}
 function addToCart(name,price,q){
-  let quantity=parseInt(q)||1; if(quantity<1) quantity=1;
-  let finalPrice=Number(price)*quantity;
-  cart.push({name:name+' x'+quantity,price:finalPrice});
-  total+=finalPrice;
-  updateCartTotal();
-  document.getElementById("cartItems").innerHTML=cart.map(item=>"• "+item.name+" - ₹"+item.price).join("<br>");
-  document.getElementById("cartCount").innerText=cart.length;
+let quantity=parseInt(q)||1;if(quantity<1)quantity=1;
+let img=(typeof currentDetailProduct!=='undefined'&&currentDetailProduct)?(currentDetailProduct.image||''):'';
+let mrp=(typeof currentSelectedSize!=='undefined'&&currentSelectedSize)?Number(currentSelectedSize.price||price):Number(price);
+let old=cart.find(i=>i.name==name&&i.price==Number(price));
+if(old)old.qty+=quantity;else cart.push({name:name,price:Number(price),mrp:mrp,qty:quantity,image:img});
+renderCart();
 }
 function buyNow(name,price,q){
   let quantity=parseInt(q)||1; if(quantity<1) quantity=1;
