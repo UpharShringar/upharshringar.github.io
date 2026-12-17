@@ -297,7 +297,7 @@ window.changeCartQty=function(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i
 window.removeCartItem=function(i){cart.splice(i,1);renderCart();}
 function addToCart(name,price,q){
 let quantity=parseInt(q)||1;if(quantity<1)quantity=1;
-let img=(typeof currentDetailProduct!=='undefined'&&currentDetailProduct)?(currentDetailProduct.image||''):'';
+ let img=document.getElementById('detailMainImg')?document.getElementById('detailMainImg').src:''; 
 let mrp=(typeof currentSelectedSize!=='undefined'&&currentSelectedSize)?Number(currentSelectedSize.price||price):Number(price);
 let old=cart.find(i=>i.name==name&&i.price==Number(price));
 if(old)old.qty+=quantity;else cart.push({name:name,price:Number(price),mrp:mrp,qty:quantity,image:img});
