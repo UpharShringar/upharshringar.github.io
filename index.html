@@ -432,6 +432,7 @@ window.uploadProduct = async function(){
   let category = document.getElementById("productCategory").value;
   let colorsRaw = document.getElementById("productColors") ? document.getElementById("productColors").value : "";
   let colors = colorsRaw.split(",").map(c=>c.trim()).filter(c=>c);
+  let details = document.getElementById("productDetails") ? document.getElementById("productDetails").value : "";
   let f1 = document.getElementById("productImage")?.files[0];
   let f2 = document.getElementById("productImage2")?.files[0];
   let f3 = document.getElementById("productImage3")?.files[0];
@@ -455,7 +456,7 @@ window.uploadProduct = async function(){
       name:name, category:category,
       price:Number(price1), offerPrice:Number(offer1||price1),
       sizes:[size1,size2,size3].map((s,i)=>{ let p=[price1,price2,price3][i]; let o=[offer1,offer2,offer3][i]; return s&&s.trim()?{size:s.trim(),price:Number(p||0),offer:Number(o||p||0)}:null; }).filter(Boolean),
-      image:urls[0], images:urls, colors:colors, stock:100, createdAt:new Date().toISOString(), order:Number(productOrder)||999, status:"active"
+      image:urls[0], images:urls, colors:colors,details:details, stock:100, createdAt:new Date().toISOString(), order:Number(productOrder)||999, status:"active"
     });
     alert("✅ Ho gaya! "+urls.length+" photo upload hua");
     document.getElementById("productName").value=""; document.getElementById("size1").value=""; document.getElementById("price1").value=""; document.getElementById("offer1").value=""; document.getElementById("size2").value=""; document.getElementById("price2").value=""; document.getElementById("offer2").value=""; document.getElementById("size3").value=""; document.getElementById("price3").value=""; document.getElementById("offer3").value="";
