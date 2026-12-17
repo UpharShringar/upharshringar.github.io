@@ -160,6 +160,8 @@ document.getElementById('splash2').style.display='none';
 <div style="padding:15px;">
 <div id="cartItems">No items in cart</div><hr style="margin:10px 0;">
 <p style="font-size:18px;"><b>Total: ₹<span id="cartTotal">0</span></b></p>
+  <p style="font-size:15px;margin:5px 0;">Delivery Charge: <b id="deliveryChargeText">₹0</b></p>
+<p id="freeDeliveryMsg" style="color:green;font-size:13px;margin:5px 0;"></p>
 <button onclick="clearCart()" style="width:100%; padding:12px; background:red; color:white; border:none; border-radius:8px; margin-top:10px;">🗑️ Clear Cart</button>
 <div id="orderFormDiv" style="display:block;">
 <h3>📦 Order Details</h3>
@@ -245,6 +247,13 @@ function adminLogin(){
 }
 let globalProducts = [];
 let cart=[]; let total=0;
+ let deliveryCharge=0;
+function updateCartTotal(){
+deliveryCharge = total==0 ? 0 : (total>=1000 ? 0 : 50);
+document.getElementById("cartTotal").innerText = total + deliveryCharge;
+document.getElementById("deliveryChargeText").innerText = deliveryCharge==0 && total>0 ? "FREE" : "₹"+deliveryCharge;
+document.getElementById("freeDeliveryMsg").innerText = total>0 && total<1000 ? "₹"+(1000-total)+" ka aur lo, Delivery FREE ho jayegi!" : (total>=1000 ? "🎉 FREE Delivery mil gayi!" : "");
+} 
 function toggleCart(){
   let drawer=document.getElementById("cartDrawer");
   let overlay=document.getElementById("cartOverlay");
@@ -269,7 +278,7 @@ function addToCart(name,price,q){
   let finalPrice=Number(price)*quantity;
   cart.push({name:name+' x'+quantity,price:finalPrice});
   total+=finalPrice;
-  document.getElementById("cartTotal").innerText=total;
+  updateCartTotal();
   document.getElementById("cartItems").innerHTML=cart.map(item=>"• "+item.name+" - ₹"+item.price).join("<br>");
   document.getElementById("cartCount").innerText=cart.length;
 }
@@ -284,7 +293,7 @@ function buyNow(name,price,q){
 function clearCart(){
   cart=[]; total=0;
   document.getElementById("cartItems").innerHTML="No items in cart";
-  document.getElementById("cartTotal").innerText="0";
+  updateCartTotal();
   document.getElementById("cartCount").innerText="0";
   document.querySelectorAll('[id^="qty_"]').forEach(el=>{el.innerText="1";});
 }
@@ -412,7 +421,7 @@ if(!isOTPVerified && !_logged){ alert("Pehle OTP Verify karo!"); return; }
   if(!payment){ alert("⚠️ Payment Method Select Karo!"); return; }
   if(payment!=="COD" && !isUPIPaid){ alert("⚠️ Pehle '"+payment+"' se Pay karo!"); document.getElementById("paymentQR").style.display="block"; return; }
   try{
-    await addDoc(collection(db,"orders"),{customerName:name,mobile:phone,customerId:currentCustomerId,address:address,payment:payment,cart:cart,total:total,createdAt:new Date().toISOString()});
+    await addDoc(collection(db,"orders"),{customerName:name,mobile:phone,customerId:currentCustomerId,address:address,payment:payment,cart:cart,total:total+deliveryCharge,deliveryCharge:deliveryCharge,createdAt:new Date().toISOString()});
     alert("✅ Order Placed Successfully!"); clearCart(); document.getElementById("fullname").value=""; document.getElementById("mobile").value=""; document.getElementById("address").value=""; document.getElementById("paymentQR").style.display="none"; isUPIPaid=false; toggleCart();
   }catch(e){ alert("❌ "+e.message); }
 };
