@@ -159,9 +159,10 @@ document.getElementById('splash2').style.display='none';
 <div style="background:#581845; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center;"><h3 style="margin:0;">🛒 My Cart</h3><span onclick="toggleCart()" style="font-size:24px; cursor:pointer;">✖</span></div>
 <div style="padding:15px;">
 <div id="cartItems">No items in cart</div><hr style="margin:10px 0;">
-<p style="font-size:18px;"><b>Total: ₹<span id="cartTotal">0</span></b></p>
-  <p style="font-size:15px;margin:5px 0;">Delivery Charge: <b id="deliveryChargeText">₹0</b></p>
+<p style="font-size:15px;margin:5px 0;">Product Price: <b>₹<span id="productPrice">0</span></b></p>
+<p style="font-size:15px;margin:5px 0;">Delivery Charge: <b id="deliveryChargeText">₹0</b></p>
 <p id="freeDeliveryMsg" style="color:green;font-size:13px;margin:5px 0;"></p>
+<p style="font-size:18px;"><b>Total: ₹<span id="cartTotal">0</span></b></p>
 <button onclick="clearCart()" style="width:100%; padding:12px; background:red; color:white; border:none; border-radius:8px; margin-top:10px;">🗑️ Clear Cart</button>
 <div id="orderFormDiv" style="display:block;">
 <h3>📦 Order Details</h3>
@@ -250,6 +251,7 @@ let cart=[]; let total=0;
  let deliveryCharge=0;
 function updateCartTotal(){
 deliveryCharge = total==0 ? 0 : (total>=1000 ? 0 : 50);
+ document.getElementById("productPrice").innerText = total; 
 document.getElementById("cartTotal").innerText = total + deliveryCharge;
 document.getElementById("deliveryChargeText").innerText = deliveryCharge==0 && total>0 ? "FREE" : "₹"+deliveryCharge;
 document.getElementById("freeDeliveryMsg").innerText = total>0 && total<1000 ? "₹"+(1000-total)+" ka aur lo, Delivery FREE ho jayegi!" : (total>=1000 ? "🎉 FREE Delivery mil gayi!" : "");
