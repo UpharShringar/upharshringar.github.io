@@ -355,7 +355,7 @@ var isUPIPaid=false;
 function openUPIPayment(){
 var pay=document.getElementById("payment").value;
 var box=document.getElementById("paymentQR");
-var tot=document.getElementById("cartTotal").innerText||"1"; if(tot=="0") tot="1";
+var tot=document.getElementById("cartTotal").innerText||"0"; if(tot=="0"){box.style.display="none";document.getElementById("payment").value="";alert("Add items to your cart first");return;}
 document.getElementById("qrAmount").innerText=tot;
 document.querySelectorAll(".payAmount").forEach(e=>e.innerText=tot);
 var img=box.querySelector("img");
@@ -377,7 +377,7 @@ isUPIPaid=false; if(pay==="COD"){isUPIPaid=true;}
 }
 }
 function payWithUPI(){
-  var tot=document.getElementById("cartTotal").innerText||"1"; if(tot=="0") tot="1";
+  var tot=document.getElementById("cartTotal").innerText||"0"; if(tot=="0"){alert("Add items to your cart first");return;}
   var pay=document.getElementById("payment").value;
   var pa="paytmqr6u42je@ptys"; var pn="Ibran Alam"; var am=tot; var tn="Uphar Shringar Order"; var link="";
   if(pay==="PhonePe"){link="phonepe://pay?pa="+pa+"&pn="+pn+"&am="+am+"&cu=INR";}
