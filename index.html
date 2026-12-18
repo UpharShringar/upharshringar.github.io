@@ -560,30 +560,73 @@ ${offTag}
   });
 }
 window.editProduct = async function(id){
-  const name=prompt("Product Name"); 
-  if(name===null) return;
-  const price=prompt("Price"); 
-  if(price===null) return;
-  const offerPrice=prompt("Offer Price"); 
-  if(offerPrice===null) return;
-  const category=prompt("Category","Other"); 
-  if(category===null) return;
-  const order=prompt("Display Order - 1 = Sabse Upar","1"); 
-  if(order===null) return;
-  
-  try{ 
-    await updateDoc(doc(db,"products",id),{
-      name:name,
-      category:category,
-      price:Number(price),
-      offerPrice:Number(offerPrice),
-      order:Number(order)
-    }); 
-    alert("✅ Product Updated - New Order: " + order); 
-    loadProducts(); 
-  }catch(e){ 
-    alert("❌ "+e.message); 
-  }
+const old=(window.globalProducts||[]).find(x=>x.id===id)||{};
+const name=prompt("Product Name",old.name||"");
+if(name===null) return;
+const price=prompt("Price",old.price||"");
+if(price===null) return;
+const offerPrice=prompt("Offer Price",old.offerPrice||old.price||"");
+if(offerPrice===null) return;
+const category=prompt("Category",old.category||"Other");
+if(category===null) return;
+const order=prompt("Display Order - 1 = Sabse Upar",old.order||"1");
+if(order===null) return;
+const details=prompt("Product Details - Material, Quantity, Expiry",old.details||"");
+if(details===null) return;
+const oldColors=Array.isArray(old.colors)?old.colors.map(c=>typeof c==="string"?c:(c.name||c.color||"")).filter(Boolean).join(", "):(old.colors||"");
+const colorsText=prompt("Colours - comma laga ke likho\nExample: Red, Pink, Golden",oldColors);
+if(colorsText===null) return;
+const oldSizes=Array.isArray(old.sizes)?old.sizes.map(s=>s.size).filter(Boolean).join(", "):"";
+const sizesText=prompt("Sizes - comma laga ke likho\nExample: 2.4, 2.6, 2.8\nSize nahi hai to khali chhodo",oldSizes);
+if(sizesText===null) return;
+let newImages=null;
+if(confirm("Photo badalna hai?\nOK = Naya photo select karo\nCancel = Purana photo rahega")){
+newImages=await new Promise(resolve=>{
+const inp=document.createElement("input");
+inp.type="file"; inp.accept="image/*"; inp.multiple=true;
+inp.oncancel=()=>resolve(null);
+inp.onchange=async()=>{
+let arr=[];
+for(let file of inp.files){
+let url=await new Promise(res=>{
+let img=new Image();
+img.onload=()=>{
+let c=document.createElement("canvas");
+let scale=Math.min(1,800/img.width);
+c.width=img.width*scale; c.height=img.height*scale;
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+res(c.toDataURL("image/jpeg",0.8));
+};
+img.src=URL.createObjectURL(file);
+});
+arr.push(url);
+}
+resolve(arr.length?arr:null);
+};
+inp.click();
+});
+}
+try{
+let data={
+name:name,
+category:category,
+price:Number(price),
+offerPrice:Number(offerPrice),
+order:Number(order),
+details:details,
+colors:colorsText.split(",").map(s=>s.trim()).filter(Boolean),
+sizes:sizesText.split(",").map(s=>s.trim()).filter(Boolean).map(sz=>{
+let ex=(old.sizes||[]).find(s=>String(s.size)===sz);
+return {size:sz,price:ex?ex.price:Number(price),offer:ex?ex.offer:Number(offerPrice)};
+})
+};
+if(newImages){ data.image=newImages[0]; data.images=newImages; }
+await updateDoc(doc(db,"products",id),data);
+alert("✅ Product Updated");
+loadProducts();
+}catch(e){
+alert("❌ "+e.message);
+}
 };
 window.deleteProduct = async function(id){
   if(!confirm("Delete this product?")) return;
