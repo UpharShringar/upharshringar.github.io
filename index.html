@@ -588,7 +588,7 @@ ${offTag}
   });
 }
 window.editProduct=function(id){
-const old=(window.globalProducts||[]).find(x=>x.id===id)||{};
+let _snap=await getDocs(collection(db,"products"));let _doc=null;_snap.forEach(d=>{if(d.id===id)_doc=d;});const old=_doc?_doc.data():{};
 document.getElementById("editBox")?.remove();
 const box=document.createElement("div");
 box.id="editBox";
