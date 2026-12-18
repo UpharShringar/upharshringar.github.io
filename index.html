@@ -443,8 +443,8 @@ let box=document.getElementById("myOrdersBox"),list=document.getElementById("myO
 box.style.display="block";list.innerHTML="Loading...";
 let phone="";
 try{let c=JSON.parse(localStorage.getItem("upharCustomer")||"{}");phone=(c.phone||c.mobile||"").replace(/\D/g,"").slice(-10);}catch(e){}
-if(!phone) phone=(prompt("Apna 10 digit mobile number daalo")||"").replace(/\D/g,"").slice(-10);
-if(phone.length!=10){list.innerHTML="Sahi mobile number daalo";return;}
+if(!phone) phone=(prompt("Enter your 10-digit mobile number")||"").replace(/\D/g,"").slice(-10);
+if(phone.length!=10){list.innerHTML="Please enter a valid mobile number";return;}
 try{
 let snap=await getDocs(collection(db,"orders")),html="";
 snap.forEach(d=>{let o=d.data();
@@ -457,7 +457,7 @@ html=`<div style="background:white;padding:15px;margin:10px 0;border-radius:10px
 Payment: ${o.payment||o.paymentMethod||""}<br>
 <small>${o.date||o.createdAt||o.time||""}</small></div>`+html;
 });
-list.innerHTML=html||"Abhi koi order nahi hai";
+list.innerHTML=html||"No orders placed";
 }catch(e){list.innerHTML="Error: "+e.message;}
 };
 window.placeOrder = async function(){
@@ -467,9 +467,9 @@ window.placeOrder = async function(){
   const payment=document.getElementById("payment").value;
   if(!name||!phone||!address){ alert("⚠️ Please fill all details"); return; }
   let _logged = localStorage.getItem("upharCustomer");
-if(!isOTPVerified && !_logged){ alert("Pehle OTP Verify karo!"); return; }
-  if(!payment){ alert("⚠️ Payment Method Select Karo!"); return; }
-  if(payment!=="COD" && !isUPIPaid){ alert("⚠️ Pehle '"+payment+"' se Pay karo!"); document.getElementById("paymentQR").style.display="block"; return; }
+if(!isOTPVerified && !_logged){ alert("Verify your OTP first!"); return; }
+  if(!payment){ alert("⚠️ Select payment method !"); return; }
+  if(payment!=="COD" && !isUPIPaid){ alert("⚠️Please complete the'"+payment+"' first!"); document.getElementById("paymentQR").style.display="block"; return; }
   try{
     await addDoc(collection(db,"orders"),{customerName:name,mobile:phone,customerId:currentCustomerId,address:address,payment:payment,cart:cart,total:total+deliveryCharge,deliveryCharge:deliveryCharge,createdAt:new Date().toISOString()});
     alert("✅ Order Placed Successfully!"); clearCart(); document.getElementById("fullname").value=""; document.getElementById("mobile").value=""; document.getElementById("address").value=""; document.getElementById("paymentQR").style.display="none"; isUPIPaid=false; toggleCart();
