@@ -940,13 +940,13 @@ window.open("https://wa.me/919973750678?text="+msg,"_blank");
     window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + link), "_blank");
   }
 };
-window.shareCurrentProduct = function(){
-  var p = currentDetailProduct;
-  if(!p) return;
-var pr = document.getElementById('detailOfferPrice') ? document.getElementById('detailOfferPrice').innerText : '';
-if(!pr || pr.includes('₹0')) pr = '₹' + (p.price||'');
-window.shareProduct(p.name || document.getElementById('detailTitle').innerText, pr, p.id);
-}; 
+window.shareCurrentProduct = async function(){
+var p = currentDetailProduct;
+if(!p) return;
+let snap=await getDocs(collection(db,"products"));let d=null;snap.forEach(x=>{if(x.id===p.id)d=x;});
+let data=d?d.data():p;
+window.shareProduct(data.name||'', '₹'+(data.price||''), p.id);
+};
 var discount = 0;
 window.applyCoupon = function(){
 var c = document.getElementById('couponInput').value.trim().toUpperCase();
