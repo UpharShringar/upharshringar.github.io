@@ -931,9 +931,9 @@ window.open("https://wa.me/919973750678?text="+msg,"_blank");
 };
  window.shareProduct = function(name,price,id){
   var link = id ? "https://upharshringar.github.io/?product=" + id : "https://upharshringar.github.io/";
-  var text = " - " + name + " - Only Rs " + price + " me! Order Now:";
+  var text = name + "\n\n- - Only Rs " + price + " Order Now:\n👇👇 " + link;
   if(navigator.share){
-    navigator.share({title:"Uphar Shringar & Gifts", text:text, url:link}).catch(function(){
+    navigator.share({text:text}).catch(function(){
     window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + link), "_blank");  
     });
   }else{
@@ -943,8 +943,9 @@ window.open("https://wa.me/919973750678?text="+msg,"_blank");
 window.shareCurrentProduct = function(){
   var p = currentDetailProduct;
   if(!p) return;
-  var pr = document.getElementById('detailOfferPrice') ? document.getElementById('detailOfferPrice').innerText : '';
-  window.shareProduct(p.name, pr, p.id);
+var pr = document.getElementById('detailOfferPrice') ? document.getElementById('detailOfferPrice').innerText : '';
+if(!pr || pr.includes('₹0')) pr = '₹' + (p.price||'');
+window.shareProduct(p.name || document.getElementById('detailTitle').innerText, pr, p.id);
 }; 
 var discount = 0;
 window.applyCoupon = function(){
