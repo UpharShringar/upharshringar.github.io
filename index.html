@@ -748,7 +748,7 @@ if(cs){ thumbsDiv.insertAdjacentElement('afterend', cs); cs.style.marginTop='8px
     if(p.colors && p.colors.length>0 && colorsDiv){
       colorsSec.style.display='block';
       let cHtml='';
- p.colors.forEach((c)=>{ cHtml += `<button data-color="${c}" onclick="window.selectColor('${c}')" style="width:32px;height:32px;border-radius:50%;border:2px solid #ccc;background:${c.toLowerCase()==='multi'?'purple':c};margin:3px;"></button>`; });     
+  p.colors.forEach((c,idx)=>{let n=String(c).toLowerCase().trim();let map={black:'#000',kala:'#000',white:'#fff',safed:'#fff',red:'#e53935',lal:'#e53935',green:'#2e7d32',hara:'#2e7d32',blue:'#1565c0',neela:'#1565c0',pink:'#ec407a',gulabi:'#ec407a',yellow:'#fdd835',peela:'#fdd835',purple:'#8e24aa',baingani:'#8e24aa',orange:'#fb8c00',narangi:'#fb8c00',golden:'#d4af37',gold:'#d4af37',sunehra:'#d4af37',silver:'#c0c0c0',maroon:'#800000',mehroon:'#800000',brown:'#6d4c41',grey:'#9e9e9e',gray:'#9e9e9e',multi:'linear-gradient(45deg,red,yellow,green,blue)',multicolor:'linear-gradient(45deg,red,yellow,green,blue)'};let bg=map[n]||n;cHtml+='<button data-color="'+c+'" onclick="window.selectColor(\''+c+'\','+idx+')" style="width:38px;height:38px;border-radius:50%;background:'+bg+';border:2px solid #ccc;"></button>';}); 
       colorsDiv.innerHTML=cHtml;
     }else if(colorsSec){ colorsSec.style.display='none'; }
     document.getElementById('detailAddCart').onclick = function(){ let q=parseInt(document.getElementById('detailQty').innerText)||1; addToCart(p.name+' (Colour '+(window.selectedColor||'No Colour')+' - '+currentSelectedSize.size+')', Number(currentSelectedSize.offer), q); closeProductDetail(); };
