@@ -930,7 +930,7 @@ window.open("https://wa.me/919973750678?text="+msg,"_blank");
 };
  window.shareProduct = function(name,price,id){
   var link = id ? "https://upharshringar.github.io/?product=" + id : "https://upharshringar.github.io/";
-  var text = "Uphar Shringar & Gifts se dekho - " + name + " - Sirf Rs " + price + " me! Order karo:";
+  var text = " - " + name + " - Only Rs " + price + " me! Order Now:";
   if(navigator.share){
     navigator.share({title:"Uphar Shringar & Gifts", text:text, url:link}).catch(function(){
     window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + link), "_blank");  
