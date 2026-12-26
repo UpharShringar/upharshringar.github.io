@@ -573,8 +573,7 @@ window.loadProducts = async function(){
   const searchText=document.getElementById("searchBox")?.value.toLowerCase()||"";
   const isAdmin=window.isAdmin===true;
   products.innerHTML="";
-  if(adminList) adminList.innerHTML=`<h3 style='margin-top:20px;'>📋 Uploaded Products - Edit/Delete</h3><input id="adminSearchBox" placeholder="🔍 Product search karo edit ke liye..." value="${window.adminSearchText||''}" oninput="window.adminSearchText=this.value;window.loadProducts();" style="width:100%;padding:12px;margin:8px 0 12px;border:2px solid #4a0e2e;border-radius:8px;font-size:16px;box-sizing:border-box;">`;
-if(isAdmin && window.adminSearchText){let _sb=document.getElementById("adminSearchBox");if(_sb){_sb.focus();_sb.setSelectionRange(_sb.value.length,_sb.value.length);}}
+  if(adminList) adminList.innerHTML=`<h3 style='margin-top:20px;'>📋 Uploaded Products - Edit/Delete</h3><input id="adminSearchBox" placeholder="🔍 Product search karo edit ke liye..." value="${window.adminSearchText||''}" oninput="let q=this.value.toLowerCase();document.querySelectorAll('#adminProductList > div').forEach(d=>{d.style.display=d.textContent.toLowerCase().includes(q)?'':'none'});" style="width:100%;padding:12px;margin:8px 0 12px;border:2px solid #4a0e2e;border-radius:8px;font-size:16px;box-sizing:border-box;">`;
   allDocs.forEach(doc=>{
     const p=doc;
     if(selectedCategory && selectedCategory.trim()!=="" && (p.category||"").trim()!==selectedCategory.trim()) return;
