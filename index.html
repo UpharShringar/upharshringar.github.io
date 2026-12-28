@@ -335,7 +335,7 @@ let quantity=parseInt(q)||1;if(quantity<1)quantity=1;
  let img=document.getElementById('detailMainImg')?document.getElementById('detailMainImg').src:''; 
 let mrp=(typeof currentSelectedSize!=='undefined'&&currentSelectedSize)?Number(currentSelectedSize.price||price):Number(price);
 let old=cart.find(i=>i.name==name&&i.price==Number(price));
-if(old){old.qty+=quantity; if(!old.id && currentDetailProduct) old.id=currentDetailProduct.id;}else cart.push({id:(currentDetailProduct?currentDetailProduct.id:""),name:name,
+if(old){old.qty+=quantity; if(!old.id && window.currentDetailProduct) old.id=window.currentDetailProduct.id;}else cart.push({id:(window.currentDetailProduct?window.currentDetailProduct.id:""),name:name,
 renderCart();
   let _t=document.getElementById("addedToast");_t.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>{_t.style.display="none";},1000);
 }
@@ -581,7 +581,7 @@ window.loadProducts = async function(){
  const adminSearchText=(window.adminSearchText||"").toLowerCase();
   let allDocs=[]; snap.forEach(d=>allDocs.push({id:d.id,...d.data()}));
   allDocs.sort((a,b)=>(a.order||999)-(b.order||999));
-  globalProducts = allDocs;
+  window.globalProducts = allDocs;
   const selectedCategory=document.getElementById("filterCategory")?document.getElementById("filterCategory").value:"";
   const searchText=document.getElementById("searchBox")?.value.toLowerCase()||"";
   const isAdmin=window.isAdmin===true;
@@ -705,9 +705,9 @@ let currentDetailProduct = null;
 let currentSelectedSize = null;
 window.openProductDetail = function(docId){
   try{
-    const p = globalProducts.find(x=>x.id===docId);
+    const p = (window.globalProducts||[]).find(x=>x.id===docId);
     if(!p){ alert('Product not found: '+docId); return; }
-    currentDetailProduct = p;
+    currentDetailProduct = p; window.currentDetailProduct = p;
     const validSizes = p.sizes ? p.sizes.filter(s=>s&&s.size&&String(s.size).trim()!=="") : [];
     const first = validSizes.length>0?validSizes[0]:{size:'', price:p.price, offer:p.offerPrice||p.price};
     currentSelectedSize = first;
