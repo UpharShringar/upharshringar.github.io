@@ -505,6 +505,17 @@ if(!isOTPVerified && !_logged){ alert("Verify your OTP first!"); return; }
   if(payment!=="COD" && !isUPIPaid){ alert("⚠️Please complete the'"+payment+"' first!"); document.getElementById("paymentQR").style.display="block"; return; }
   try{
     await addDoc(collection(db,"orders"),{customerName:name,mobile:phone,customerId:currentCustomerId,address:address,payment:payment,cart:cart,total:total+deliveryCharge,deliveryCharge:deliveryCharge,createdAt:new Date().toISOString()});
+   try{
+let _ps=await getDocs(collection(db,"products"));
+let _stockMap={};
+_ps.forEach(d=>{_stockMap[d.id]=d.data().stock;});
+for(let _it of cart){
+if(!_it.id) continue;
+let _cur=_stockMap[_it.id];
+if(_cur===null||_cur===undefined||_cur==="") continue;
+await updateDoc(doc(db,"products",_it.id),{stock:Math.max(0,Number(_cur)-Number(_it.qty||1))});
+}
+}catch(e){}
     alert("✅ Order Placed Successfully!"); clearCart(); document.getElementById("fullname").value=""; document.getElementById("mobile").value=""; document.getElementById("address").value=""; document.getElementById("paymentQR").style.display="none"; isUPIPaid=false; toggleCart();
   }catch(e){ alert("❌ "+e.message); }
 };
