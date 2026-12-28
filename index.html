@@ -335,7 +335,7 @@ let quantity=parseInt(q)||1;if(quantity<1)quantity=1;
  let img=document.getElementById('detailMainImg')?document.getElementById('detailMainImg').src:''; 
 let mrp=(typeof currentSelectedSize!=='undefined'&&currentSelectedSize)?Number(currentSelectedSize.price||price):Number(price);
 let old=cart.find(i=>i.name==name&&i.price==Number(price));
-if(old)old.qty+=quantity;else cart.push({id:(window.currentDetailProduct?window.currentDetailProduct.id:""),name:name,price:Number(price),mrp:mrp,qty:quantity,image:img});
+if(old){old.qty+=quantity; if(!old.id && currentDetailProduct) old.id=currentDetailProduct.id;}else cart.push({id:(currentDetailProduct?currentDetailProduct.id:""),name:name,
 renderCart();
   let _t=document.getElementById("addedToast");_t.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>{_t.style.display="none";},1000);
 }
