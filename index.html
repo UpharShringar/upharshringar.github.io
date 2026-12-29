@@ -270,15 +270,17 @@ document.getElementById('splash2').style.display='none';
 
 <script>
 window.isAdmin = false;
-function adminLogin(){
+async function adminLogin(){
   const password=document.getElementById("adminPassword").value;
-  if(password==="IRFAN@9880##"){
+  if(!window.firebaseAdminLogin){ alert("Thoda ruko, page load ho raha hai"); return; }
+  try{
+    await window.firebaseAdminLogin(password);
     document.getElementById("adminPanel").style.display="block";
     window.isAdmin=true;
     document.getElementById("adminLogin").style.display="none";
     window.loadProducts();
     alert("✅ Admin Login Successful");
-  } else { alert("❌ Wrong Password"); }
+  }catch(e){ alert("❌ Wrong Password"); }
 }
 let globalProducts = [];
 let cart=[]; let total=0;
@@ -427,11 +429,11 @@ function cancelPayment(){isUPIPaid=false; document.getElementById("paymentQR").s
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
- import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; 
+ import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; 
 const firebaseConfig = { apiKey: "AIzaSyCyFbpDhJLqQU3cLsEGnPL-rxBZrI4r7Dw", authDomain: "upharshringar-and-gifts.firebaseapp.com", projectId: "upharshringar-and-gifts", storageBucket: "upharshringar-and-gifts.firebasestorage.app", messagingSenderId: "88460516528", appId: "1:88460516528:web:85e6b26ef08da70f9bef75", measurementId: "G-L9LGTEW9ZX" };
 const app=initializeApp(firebaseConfig); const db=getFirestore(app); const auth=getAuth(app);
 let confirmationResult=null; let isOTPVerified=false; let currentCustomerId="";
-
+window.firebaseAdminLogin=async function(password){ await signInWithEmailAndPassword(auth,"mrirfan9880@gmail.com",password); };
 window.sendOTP = async function(){
   let phone=document.getElementById("mobile").value.trim().replace(/\D/g,'').slice(-10);
   if(phone.length!=10){ alert("Sahi 10 digit number daalo"); return; }
