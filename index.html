@@ -420,7 +420,7 @@ function payWithUPI(){
   window.location.href=link;
   setTimeout(function(){window.location.href="upi://pay?pa="+pa+"&pn="+pn+"&am="+am+"&cu=INR&tn="+tn;},1000);
 }
-function confirmPayment(){isUPIPaid=true; alert("✅ Payment Done!"); placeOrder();}
+function confirmPayment(){isUPIPaid=true; alert("✅ Payment Done! Ab neeche Place Order dabao");}
 function cancelPayment(){isUPIPaid=false; document.getElementById("paymentQR").style.display="none"; document.getElementById("payment").value="";}
 </script>
 
