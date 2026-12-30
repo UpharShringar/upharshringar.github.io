@@ -708,7 +708,7 @@ let currentSelectedSize = null;
 window.openProductDetail = function(docId){
   try{
     const p = (window.globalProducts||[]).find(x=>x.id===docId);
-    if(!p){ alert('Product not found: '+docId); return; }
+    if(!p){ return; }
     currentDetailProduct = p; window.currentDetailProduct = p;
     const validSizes = p.sizes ? p.sizes.filter(s=>s&&s.size&&String(s.size).trim()!=="") : [];
     const first = validSizes.length>0?validSizes[0]:{size:'', price:p.price, offer:p.offerPrice||p.price};
