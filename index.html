@@ -1064,6 +1064,8 @@ loadProducts(); loadDashboard(); handleSharedProduct();
 <script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-messaging-compat.js"></script>
 <button id="bellBtn" style="position:fixed;bottom:90px;left:15px;z-index:9999;width:50px;height:50px;border-radius:50%;border:none;background:#7b1fa2;color:#fff;font-size:24px;box-shadow:0 2px 8px rgba(0,0,0,.4)">🔔</button>
+<script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.0.0/firebase-messaging-compat.js"></script>
 <script>
 (function(){
   var app2 = firebase.initializeApp({
@@ -1075,16 +1077,23 @@ loadProducts(); loadDashboard(); handleSharedProduct();
     appId: "1:88460516528:web:85e6b26ef08da70f9bef75"
   }, "notifyApp");
   var msg = firebase.messaging(app2);
-  document.getElementById("bellBtn").onclick = async function(){
+  async function startNotify(){
     try{
       var perm = await Notification.requestPermission();
-      if(perm !== "granted"){ alert("Notification Allow nahi hua"); return; }
+      if(perm !== "granted") return;
       var reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
       var token = await msg.getToken({ vapidKey: "[STRIPPED 87 bytes]", serviceWorkerRegistration: reg });
       localStorage.setItem("fcmToken", token);
-      alert("Notification chalu ho gaya ✅");
-    }catch(e){ alert("Error: " + e.message); }
-  };
+    }catch(e){}
+  }
+  if(Notification.permission === "granted"){
+    startNotify();
+  } else if(Notification.permission === "default"){
+    document.addEventListener("click", function once(){
+      document.removeEventListener("click", once);
+      startNotify();
+    });
+  }
   msg.onMessage(function(payload){
     var t = (payload.notification && payload.notification.title) || "Uphar Shringar";
     var b = (payload.notification && payload.notification.body) || "";
