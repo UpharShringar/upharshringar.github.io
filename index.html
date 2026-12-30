@@ -438,7 +438,7 @@ onAuthStateChanged(auth,function(user){
       if(orderFirst){ orderFirst=false; return; }
       snap.docChanges().forEach(function(c){
         if(c.type=="added" && Notification.permission=="granted"){
-          new Notification("🛍️ Naya Order Aaya!",{body:"Uphar Shringar me naya order aaya hai, check karo"});
+         navigator.serviceWorker.ready.then(function(reg){reg.showNotification("🛍️ Naya Order Aaya!",{body:"Uphar Shringar me naya order aaya hai, check karo"});});
         }
       });
     });
