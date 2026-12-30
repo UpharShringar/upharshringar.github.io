@@ -424,13 +424,26 @@ function cancelPayment(){isUPIPaid=false; document.getElementById("paymentQR").s
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
- import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signInWithEmailAndPassword, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; 
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+ import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signInWithEmailAndPassword, signInAnonymously , onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; 
 const firebaseConfig = { apiKey: "AIzaSyCyFbpDhJLqQU3cLsEGnPL-rxBZrI4r7Dw", authDomain: "upharshringar-and-gifts.firebaseapp.com", projectId: "upharshringar-and-gifts", storageBucket: "upharshringar-and-gifts.firebasestorage.app", messagingSenderId: "88460516528", appId: "1:88460516528:web:85e6b26ef08da70f9bef75", measurementId: "G-L9LGTEW9ZX" };
 const app=initializeApp(firebaseConfig); const db=getFirestore(app); const auth=getAuth(app);
 let confirmationResult=null; let isOTPVerified=true; let currentCustomerId="";
 window.firebaseAdminLogin=async function(password){ await signInWithEmailAndPassword(auth,"mrirfan9880@gmail.com",password); };
-
+let orderAlertStarted=false; let orderFirst=true;
+onAuthStateChanged(auth,function(user){
+  if(user && user.email=="mrirfan9880@gmail.com" && !orderAlertStarted){
+    orderAlertStarted=true;
+    onSnapshot(collection(db,"orders"),function(snap){
+      if(orderFirst){ orderFirst=false; return; }
+      snap.docChanges().forEach(function(c){
+        if(c.type=="added" && Notification.permission=="granted"){
+          new Notification("🛍️ Naya Order Aaya!",{body:"Uphar Shringar me naya order aaya hai, check karo"});
+        }
+      });
+    });
+  }
+});
 window.sendOTP = async function(){
   let phone=document.getElementById("mobile").value.trim().replace(/\D/g,'').slice(-10);
   if(phone.length!=10){ alert("Sahi 10 digit number daalo"); return; }
