@@ -429,26 +429,34 @@ function cancelPayment(){isUPIPaid=false; document.getElementById("paymentQR").s
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
- import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; 
+ import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signInWithEmailAndPassword, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; 
 const firebaseConfig = { apiKey: "AIzaSyCyFbpDhJLqQU3cLsEGnPL-rxBZrI4r7Dw", authDomain: "upharshringar-and-gifts.firebaseapp.com", projectId: "upharshringar-and-gifts", storageBucket: "upharshringar-and-gifts.firebasestorage.app", messagingSenderId: "88460516528", appId: "1:88460516528:web:85e6b26ef08da70f9bef75", measurementId: "G-L9LGTEW9ZX" };
 const app=initializeApp(firebaseConfig); const db=getFirestore(app); const auth=getAuth(app);
 let confirmationResult=null; let isOTPVerified=false; let currentCustomerId="";
 window.firebaseAdminLogin=async function(password){ await signInWithEmailAndPassword(auth,"mrirfan9880@gmail.com",password); };
+
 window.sendOTP = async function(){
   let phone=document.getElementById("mobile").value.trim().replace(/\D/g,'').slice(-10);
   if(phone.length!=10){ alert("Sahi 10 digit number daalo"); return; }
-  if(!window.recaptchaVerifier){
-    window.recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'invisible'});
-  }
-  document.getElementById("sendOtpBtn").innerText="Sending OTP...";
   try{
-    confirmationResult=await signInWithPhoneNumber(auth,"+91"+phone,window.recaptchaVerifier);
-    document.getElementById("otpDiv").style.display="block";
-    alert("OTP Sent Successfully");
-    document.getElementById("sendOtpBtn").innerText="📲 Send OTP";
-  }catch(e){ alert("Error: "+e.message); document.getElementById("sendOtpBtn").innerText="📲 Sent OTP"; }
+    if(!auth.currentUser) await signInAnonymously(auth);
+    isOTPVerified=true;
+    let q=await getDocs(collection(db,"customers"));
+    let found=null;
+    q.forEach(d=>{ if(d.data().phone==phone) found={id:d.id,...d.data()}; });
+    if(found){ currentCustomerId=found.customerId; }
+    else{
+      let count=q.size+1001;
+      currentCustomerId="UPHAR-"+count;
+      await addDoc(collection(db,"customers"),{customerId:currentCustomerId,phone:phone,name:document.getElementById("fullname").value});
+    }
+    localStorage.setItem("upharCustomer",JSON.stringify({phone:phone,name:document.getElementById("fullname").value,customerId:currentCustomerId}));
+    document.getElementById("custInfo").innerText="✅ Customer ID: "+currentCustomerId;
+    document.getElementById("otpDiv").style.display="none";
+    document.getElementById("sendOtpBtn").style.display="none";
+    alert("✅ Ho gaya! Ab address bhar ke Place Order dabao");
+  }catch(e){ alert("Error: "+e.message); }
 }
-
 window.verifyOTP = async function(){
   let otp=document.getElementById("custOTP").value.trim();
   if(otp.length!=6){ alert("Enter 6 Digit OTP"); return; }
