@@ -1074,7 +1074,8 @@ loadProducts(); loadDashboard(); handleSharedProduct();
       var reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
       var token = await msg.getToken({ vapidKey: "[STRIPPED 87 bytes]", serviceWorkerRegistration: reg });
       localStorage.setItem("fcmToken", token);
-    }catch(e){}
+           alert("Token mil gaya ✅");
+        }catch(e){ alert("Error: " + e.message); }
   }
   if(Notification.permission === "granted"){
     startNotify();
