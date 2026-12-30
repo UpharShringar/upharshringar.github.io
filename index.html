@@ -1072,7 +1072,7 @@ loadProducts(); loadDashboard(); handleSharedProduct();
       var perm = await Notification.requestPermission();
       if(perm !== "granted") return;
       var reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
-      var token = await msg.getToken({ vapidKey: "[STRIPPED 87 bytes]", serviceWorkerRegistration: reg });
+      var token = await msg.getToken({ vapidKey: "BBevgr94m_F_MxMKUQwbi7lxdbAVbL-Kb_BI4crOaw7QFw1UvSkyyA61s4k7TewaANuPYsHpHpqaSfXDdx1yEMI"
       localStorage.setItem("fcmToken", token);
            alert("Token mil gaya ✅");
         }catch(e){ alert("Error: " + e.message); }
