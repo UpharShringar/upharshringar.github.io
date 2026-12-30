@@ -428,7 +428,7 @@ import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc } 
  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signInWithEmailAndPassword, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js"; 
 const firebaseConfig = { apiKey: "AIzaSyCyFbpDhJLqQU3cLsEGnPL-rxBZrI4r7Dw", authDomain: "upharshringar-and-gifts.firebaseapp.com", projectId: "upharshringar-and-gifts", storageBucket: "upharshringar-and-gifts.firebasestorage.app", messagingSenderId: "88460516528", appId: "1:88460516528:web:85e6b26ef08da70f9bef75", measurementId: "G-L9LGTEW9ZX" };
 const app=initializeApp(firebaseConfig); const db=getFirestore(app); const auth=getAuth(app);
-let confirmationResult=null; let isOTPVerified=true=false; let currentCustomerId="";
+let confirmationResult=null; let isOTPVerified=true; let currentCustomerId="";
 window.firebaseAdminLogin=async function(password){ await signInWithEmailAndPassword(auth,"mrirfan9880@gmail.com",password); };
 
 window.sendOTP = async function(){
