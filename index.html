@@ -1074,8 +1074,7 @@ loadProducts(); loadDashboard(); handleSharedProduct();
       var reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
       var token = await msg.getToken({ vapidKey: "BBevgr94m_F_MxMKUQwbi7lxdbAVbL-Kb_BI4crOaw7QFw1UvSkyyA61s4k7TewaANuPYsHpHpqaSfXDdx1yEMI", serviceWorkerRegistration: reg });
       localStorage.setItem("fcmToken", token);
-           alert("Token mil gaya ✅");
-        }catch(e){ alert("Error: " + e.message); }
+        }catch(e){  }
   }
   if(Notification.permission === "granted"){
     startNotify();
