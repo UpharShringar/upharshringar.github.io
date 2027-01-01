@@ -560,7 +560,10 @@ window.uploadProduct = async function(){
   let f3 = document.getElementById("productImage3")?.files[0];
   let f4 = document.getElementById("productImage4")?.files[0];
   let f5 = document.getElementById("productImage5")?.files[0];
-  let allFiles = [f1,f2,f3,f4,f5].filter(x=>x);
+  let f6 = document.getElementById("productImage6")?.files[0];
+  let f7 = document.getElementById("productImage7")?.files[0];
+  let f8 = document.getElementById("productImage8")?.files[0];
+  let allFiles = [f1,f2,f3,f4,f5,f6,f7,f8].filter(x=>x);
   if(!name || !size1 || !price1 || allFiles.length==0){ alert("Name, Size1, Price1 aur 1 Photo toh chahiye!"); return; }
   alert(allFiles.length + " photo upload ho raha hai... wait karo");
   try{
